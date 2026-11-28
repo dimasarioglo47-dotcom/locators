@@ -33,7 +33,7 @@ class RemoteJobSearchTests
         CareersPage careersPage = _indexPage.NavigateToCareers();
         JobsPage jobsPage = careersPage.NavigateToJobs();
         jobsPage.CloseCookieBanner();
-        SelectCountry(country);
+        jobsPage.SelectCountry(country);
 
         var remote = _wait.Until(webDriver => webDriver.FindElement(By.XPath("//label[contains(.,'Remote')]")));
         remote.Click();
@@ -56,23 +56,5 @@ class RemoteJobSearchTests
     public void TearDown()
     {
         _driver?.Dispose();
-    }
-
-
-    private void SelectCountry(string country)
-    {
-        var countryDropdown = _indexPage.WaitForDisplayed(By.CssSelector("[data-testid='country-dropdown']"));
-        var control = countryDropdown.FindElement(By.ClassName("dropdown__control"));
-        control.Click();
-        var input = _wait.Until(webDriver =>
-            {
-                var el = webDriver.FindElement(
-                    By.CssSelector("input[aria-label='Choose your country']:not([disabled])"));
-                return el.GetAttribute("aria-expanded") == "true" ? el : null;
-            }
-        );
-        input.Clear();
-        input.SendKeys(country);
-        input.SendKeys(Keys.Enter);
     }
 }
