@@ -2,7 +2,6 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Support.UI;
-using OpenQA.Selenium.Interactions;
 
 namespace JobSearchAutomation.Tests;
 
@@ -31,8 +30,9 @@ class RemoteJobSearchTests
     {
         _indexPage.CloseCookieBanner();
         _indexPage.NavigateToCareers();
-        _indexPage.WaitForDisplayed(By.PartialLinkText("START YOUR SEARCH")).Click();
-        _indexPage.CloseCookieBanner();
+        CareersPage careersPage = _indexPage.NavigateToCareers();
+        careersPage.NavigateToJobs();
+        careersPage.CloseCookieBanner();
         SelectCountry(country);
 
         var remote = _wait.Until(webDriver => webDriver.FindElement(By.XPath("//label[contains(.,'Remote')]")));
