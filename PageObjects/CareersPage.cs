@@ -2,7 +2,7 @@ using OpenQA.Selenium;
 
 namespace JobSearchAutomation.Tests;
 
-public class CareersPage : BasePage
+public sealed class CareersPage : BasePage
 {
     private static readonly By ButtonStartYourSearch = By.PartialLinkText("START YOUR SEARCH");
 

@@ -2,7 +2,7 @@ using OpenQA.Selenium;
 
 namespace JobSearchAutomation.Tests;
 
-public class IndexPage : BasePage
+public sealed class IndexPage : BasePage
 {
     //locators
     private static readonly By LinkTextCareers = By.LinkText("Careers");
