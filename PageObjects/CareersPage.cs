@@ -10,5 +10,9 @@ public class CareersPage : BasePage
     {
     }
 
-    public void NavigateToJobs() => WaitForDisplayed(ButtonStartYourSearch).Click();
+    public JobsPage NavigateToJobs()
+    {
+        WaitForDisplayed(ButtonStartYourSearch).Click();
+        return new JobsPage(Driver);
+    }
 }

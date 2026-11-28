@@ -31,8 +31,8 @@ class RemoteJobSearchTests
         _indexPage.CloseCookieBanner();
         _indexPage.NavigateToCareers();
         CareersPage careersPage = _indexPage.NavigateToCareers();
-        careersPage.NavigateToJobs();
-        careersPage.CloseCookieBanner();
+        JobsPage jobsPage = careersPage.NavigateToJobs();
+        jobsPage.CloseCookieBanner();
         SelectCountry(country);
 
         var remote = _wait.Until(webDriver => webDriver.FindElement(By.XPath("//label[contains(.,'Remote')]")));
