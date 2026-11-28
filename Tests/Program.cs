@@ -30,7 +30,7 @@ class RemoteJobSearchTests
     public void RemoteJobSearch_ByCountryAndLanguage_LeadsToApplyForm(string programLanguage, string country)
     {
         _indexPage.CloseCookieBanner();
-        _indexPage.WaitForDisplayed(By.LinkText("Careers")).Click();
+        _indexPage.NavigateToCareers();
         _indexPage.WaitForDisplayed(By.PartialLinkText("START YOUR SEARCH")).Click();
         _indexPage.CloseCookieBanner();
         SelectCountry(country);
