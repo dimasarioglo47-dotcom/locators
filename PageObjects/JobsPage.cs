@@ -9,6 +9,7 @@ public sealed class JobsPage : BasePage
     //locators 
     private readonly By _showTheList = By.CssSelector("[data-testid='country-dropdown'] .dropdown__control");
     private readonly By _inputCountry = By.CssSelector("input[aria-label='Choose your country']:not([disabled])");
+    private readonly By _remotecheckbox = By.XPath("//label[contains(.,'Remote')]");
 
     public JobsPage(IWebDriver driver) : base(driver: driver)
     {
@@ -26,5 +27,9 @@ public sealed class JobsPage : BasePage
         input.Clear();
         input.SendKeys(country);
         input.SendKeys(Keys.Enter);
+    }
+    public void RemoteCheckBox()
+    {
+        WaitAndClick(_remotecheckbox);
     }
 }

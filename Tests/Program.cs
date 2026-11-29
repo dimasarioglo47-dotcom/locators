@@ -8,9 +8,9 @@ namespace JobSearchAutomation.Tests;
 [TestFixture]
 class RemoteJobSearchTests
 {
-    private WebDriverWait _wait;
-    private IWebDriver _driver;
-    private IndexPage _indexPage;
+    private WebDriverWait _wait=null!;
+    private IWebDriver _driver=null!;
+    private IndexPage _indexPage=null!;
 
 
     [SetUp]
@@ -33,9 +33,7 @@ class RemoteJobSearchTests
         JobsPage jobsPage = careersPage.NavigateToJobs();
         jobsPage.CloseCookieBanner();
         jobsPage.SelectCountry(country);
-
-        var remote = _wait.Until(webDriver => webDriver.FindElement(By.XPath("//label[contains(.,'Remote')]")));
-        remote.Click();
+        jobsPage.RemoteCheckBox();
         _wait.Until(webDriver => webDriver.FindElement(By.CssSelector("[data-testid='search-input']")))
             .SendKeys(programLanguage);
         _indexPage.WaitAndClick(By.Name("submit_search_box_button"));
