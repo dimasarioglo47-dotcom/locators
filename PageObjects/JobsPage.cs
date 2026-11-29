@@ -16,8 +16,7 @@ public sealed class JobsPage : BasePage
 
     public void SelectCountry(string country)
     {
-        var countryDropdown = WaitForDisplayed(_showTheList);
-        countryDropdown.Click();
+       WaitAndClick(_showTheList);
         var input = Wait.Until(webDriver =>
             {
                 var el = webDriver.FindElement(_inputCountry);

@@ -13,7 +13,7 @@ public sealed class CareersPage : BasePage
 
     public JobsPage NavigateToJobs()
     {
-        WaitForDisplayed(ButtonStartYourSearch).Click();
+        WaitAndClick(ButtonStartYourSearch);
         return new JobsPage(Driver);
     }
 }

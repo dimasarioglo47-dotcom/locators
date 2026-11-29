@@ -29,7 +29,6 @@ class RemoteJobSearchTests
     public void RemoteJobSearch_ByCountryAndLanguage_LeadsToApplyForm(string programLanguage, string country)
     {
         _indexPage.CloseCookieBanner();
-        _indexPage.NavigateToCareers();
         CareersPage careersPage = _indexPage.NavigateToCareers();
         JobsPage jobsPage = careersPage.NavigateToJobs();
         jobsPage.CloseCookieBanner();
@@ -39,9 +38,8 @@ class RemoteJobSearchTests
         remote.Click();
         _wait.Until(webDriver => webDriver.FindElement(By.CssSelector("[data-testid='search-input']")))
             .SendKeys(programLanguage);
-        _indexPage.WaitForDisplayed(By.Name("submit_search_box_button")).Click();
-        var link = _indexPage.WaitForDisplayed(By.XPath("(//a[@data-testid='job-card-link'])[last()]"));
-        link.Click();
+        _indexPage.WaitAndClick(By.Name("submit_search_box_button"));
+        _indexPage.WaitAndClick(By.XPath("(//a[@data-testid='job-card-link'])[last()]"));
         var apply = _wait.Until(d => d.FindElements(By.TagName("button"))
             .FirstOrDefault(b =>
                 b.Text.Contains("apply", StringComparison.OrdinalIgnoreCase) &&

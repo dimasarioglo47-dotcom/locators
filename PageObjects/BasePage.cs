@@ -41,18 +41,8 @@ public abstract class BasePage
         Wait.Until(d => !d.FindElements(_cookiesBanner).Any(e => e.Displayed));
     }
 
-    public IWebElement WaitForDisplayed(By by)
-    {
-        var el = Wait.Until(d =>
-        {
-            return d.FindElements(by)
-                .FirstOrDefault(e => e is { Displayed: true, Enabled: true });
-        });
 
-        return el ;
-    }
-
-    private void WaitAndClick(By by)
+    public void WaitAndClick(By by)
     {
         Wait.Until(d =>
         {

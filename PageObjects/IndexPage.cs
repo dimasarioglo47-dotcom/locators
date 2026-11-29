@@ -16,7 +16,7 @@ public sealed class IndexPage : BasePage
 
     public CareersPage NavigateToCareers()
     {
-        WaitForDisplayed(LinkTextCareers).Click();
+        WaitAndClick(LinkTextCareers);
         return new CareersPage(Driver);
     }
 }
