@@ -14,7 +14,7 @@ public abstract class BasePage
     protected readonly IWebDriver Driver; 
     //locators
     private readonly By _acceptCookiesButton = By.Id("onetrust-accept-btn-handler");
-    private readonly By _coockiesBanner = By.Id("onetrust-banner-sdk");
+    private readonly By _cookiesBanner = By.Id("onetrust-banner-sdk");
     public WebDriverWait Wait { get; }
     protected string BaseUrl { get; }
 
@@ -37,8 +37,8 @@ public abstract class BasePage
 
     public void CloseCookieBanner()
     {
-        WaitForDisplayed(_acceptCookiesButton).Click();
-        Wait.Until(d => !d.FindElements(_coockiesBanner).Any(e => e.Displayed));
+        WaitAndClick(_acceptCookiesButton);
+        Wait.Until(d => !d.FindElements(_cookiesBanner).Any(e => e.Displayed));
     }
 
     public IWebElement WaitForDisplayed(By by)
@@ -49,6 +49,18 @@ public abstract class BasePage
                 .FirstOrDefault(e => e is { Displayed: true, Enabled: true });
         });
 
-        return el ?? throw new WebDriverTimeoutException($"Element '{by}' was not displayed");
+        return el ;
+    }
+
+    private void WaitAndClick(By by)
+    {
+        Wait.Until(d =>
+        {
+           IWebElement? el = d.FindElements(by)
+                .FirstOrDefault(e => e is { Displayed: true, Enabled: true });
+           if (el == null) return false;
+           el.Click();
+           return true;
+        });
     }
 }
