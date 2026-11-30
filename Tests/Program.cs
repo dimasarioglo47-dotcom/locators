@@ -1,16 +1,14 @@
 ﻿using NUnit.Framework;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
-using OpenQA.Selenium.Support.UI;
 
 namespace JobSearchAutomation.Tests;
 
 [TestFixture]
-class RemoteJobSearchTests
+public class RemoteJobSearchTests
 {
-    private WebDriverWait _wait=null!;
-    private IWebDriver _driver=null!;
-    private IndexPage _indexPage=null!;
+    private IWebDriver _driver = null!;
+    private IndexPage _indexPage = null!;
 
 
     [SetUp]
@@ -18,12 +16,10 @@ class RemoteJobSearchTests
     {
         _driver = new ChromeDriver();
         _indexPage = new IndexPage(_driver);
-        _wait = _indexPage.Wait;
 
         _indexPage.Open();
     }
 
-    [Test]
     [TestCase("C#", "All Locations")]
     [TestCase("Python", "Ukraine")]
     public void RemoteJobSearch_ByCountryAndLanguage_LeadsToApplyForm(string programLanguage, string country)
@@ -33,24 +29,17 @@ class RemoteJobSearchTests
         JobsPage jobsPage = careersPage.NavigateToJobs();
         jobsPage.CloseCookieBanner();
         jobsPage.SelectCountry(country);
-        jobsPage.RemoteCheckBox();
-        _wait.Until(webDriver => webDriver.FindElement(By.CssSelector("[data-testid='search-input']")))
-            .SendKeys(programLanguage);
-        _indexPage.WaitAndClick(By.Name("submit_search_box_button"));
-        _indexPage.WaitAndClick(By.XPath("(//a[@data-testid='job-card-link'])[last()]"));
-        var apply = _wait.Until(d => d.FindElements(By.TagName("button"))
-            .FirstOrDefault(b =>
-                b.Text.Contains("apply", StringComparison.OrdinalIgnoreCase) &&
-                b is { Displayed: true, Enabled: true }));
-        apply.Click();
-        bool IsOnthePage = _wait.Until(d => d.FindElement(By.TagName("body"))
-            .Text.Contains(programLanguage, StringComparison.OrdinalIgnoreCase));
-        Assert.That(IsOnthePage, Is.True);
+        jobsPage.ClickRemoteCheckbox();
+        jobsPage.InputProgramLanguage(programLanguage);
+        jobsPage.ClickSubmit();
+        jobsPage.SelectLastJob();
+        ApplicationPage applicationPage = jobsPage.ClickApply();
+        Assert.That(applicationPage.IsApplicationFormDisplayed(), Is.True);
     }
 
     [TearDown]
     public void TearDown()
     {
-        _driver?.Dispose();
+        _driver.Dispose();
     }
 }
