@@ -28,8 +28,35 @@ public sealed class JobsPage : BasePage
         input.SendKeys(country);
         input.SendKeys(Keys.Enter);
     }
-    public void RemoteCheckBox()
+
+    public void ClickRemoteCheckbox()
     {
         WaitAndClick(_remotecheckbox);
+    }
+
+    public void InputProgramLanguage(string programLanguage)
+    {
+        Wait.Until(webDriver => webDriver.FindElement(By.CssSelector("[data-testid='search-input']")))
+            .SendKeys(programLanguage);
+    }
+
+    public void ClickSubmit()
+    {
+        WaitAndClick(By.Name("submit_search_box_button"));
+    }
+
+    public void SelectLastJob()
+    {
+        WaitAndClick(By.XPath("(//a[@data-testid='job-card-link'])[last()]"));
+    }
+
+    public ApplicationPage ClickApply()
+    {
+        var apply = Wait.Until(d => d.FindElements(By.TagName("button"))
+            .FirstOrDefault(b =>
+                b.Text.Contains("apply", StringComparison.OrdinalIgnoreCase) &&
+                b is { Displayed: true, Enabled: true }));
+        apply.Click();
+        return new ApplicationPage(Driver);
     }
 }
