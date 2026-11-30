@@ -11,16 +11,19 @@ public abstract class BasePage
     private const string BaseUrlKey = "BaseUrl";
     private const string WaitSecondsKey = "Seconds";
     private const int DefaultWaitSeconds = 10;
-    protected readonly IWebDriver Driver; 
+
+    protected readonly IWebDriver Driver;
+
     //locators
     private readonly By _acceptCookiesButton = By.Id("onetrust-accept-btn-handler");
     private readonly By _cookiesBanner = By.Id("onetrust-banner-sdk");
-    public WebDriverWait Wait { get; }
+    protected WebDriverWait Wait { get; }
     protected string BaseUrl { get; }
 
     protected BasePage(IWebDriver driver)
 
-    { Driver = driver;
+    {
+        Driver = driver;
         driver.Manage().Window.Maximize();
         var config = new ConfigurationBuilder().SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile(AppSettingsFileName, optional: false)
@@ -42,15 +45,15 @@ public abstract class BasePage
     }
 
 
-    public void WaitAndClick(By by)
+    protected void WaitAndClick(By by)
     {
         Wait.Until(d =>
         {
-           IWebElement? el = d.FindElements(by)
+            IWebElement? el = d.FindElements(by)
                 .FirstOrDefault(e => e is { Displayed: true, Enabled: true });
-           if (el == null) return false;
-           el.Click();
-           return true;
+            if (el == null) return false;
+            el.Click();
+            return true;
         });
     }
 }
