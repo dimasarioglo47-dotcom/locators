@@ -9,38 +9,47 @@ public class RemoteJobSearchTests
 {
     private IWebDriver _driver = null!;
     private IndexPage _indexPage = null!;
+    private string downloadDir = null!;
 
 
     [SetUp]
     public void SetUp()
     {
-        _driver = new ChromeDriver();
+        downloadDir = Path.Combine(Path.GetTempPath(), "downloads");
+        DirectoryInfo download=Directory.CreateDirectory(downloadDir);
+        var option = new ChromeOptions();
+        option.AddUserProfilePreference("download.default_directory", downloadDir);
+        option.AddUserProfilePreference("download.prompt_for_download", false);
+        option.AddUserProfilePreference("plugins.always_open_pdf_externally", true);
+        _driver = new ChromeDriver(option);
+       
         _indexPage = new IndexPage(_driver);
 
         _indexPage.Open();
     }
 
-    // [TestCase("C#", "All Locations")]
-    // [TestCase("Python", "Ukraine")]
-    /*public void RemoteJobSearch_ByCountryAndLanguage_LeadsToApplyForm(string programLanguage, string country)*/
-    // {
-    //     _indexPage.CloseCookieBanner<IndexPage>();
-    //     JobsPage jobsPage = _indexPage.NavigateToCareers()
-    //         .NavigateToJobs()
-    //         .CloseCookieBanner<JobsPage>()
-    //         .SelectCountry(country)
-    //         .ClickRemoteCheckbox()
-    //         .InputProgramLanguage(programLanguage)
-    //         .ClickSubmit()
-    //         .SelectLastJob();
-    //     ApplicationPage applicationPage = jobsPage.ClickApply();
-    //     Assert.That(applicationPage.IsApplicationFormDisplayed(), Is.True);
-    // }
+     [TestCase("C#", "All Locations")]
+     [TestCase("Python", "Ukraine")]
+    public void RemoteJobSearch_ByCountryAndLanguage_LeadsToApplyForm(string programLanguage, string country)
+     {
+        _indexPage.CloseCookieBanner<IndexPage>();
+        JobsPage jobsPage = _indexPage.NavigateToCareers()
+            .NavigateToJobs()
+            .CloseCookieBanner<JobsPage>()
+             .SelectCountry(country)
+             .ClickRemoteCheckbox()
+            .InputProgramLanguage(programLanguage)
+            .ClickSubmit()
+            .SelectLastJob();
+        ApplicationPage applicationPage = jobsPage.ClickApply();
+         Assert.That(applicationPage.IsApplicationFormDisplayed(), Is.True);
+    }
 
     [Test]
     public void Test2()
     {
-        _indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct();
+       bool result=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded("Code_of_Ethical_Conduct.pdf",downloadDir);
+       Assert.That(result,Is.True);
     }
 
     [TearDown]

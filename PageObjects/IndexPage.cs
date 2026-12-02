@@ -28,13 +28,13 @@ public sealed class IndexPage : BasePage
     public IndexPage MoveToFooter()
     {
         IWebElement footer = WaitForDisplay(Footer);
-        int CurrentY = 0;
-        int PreviousY = -1;
-        while (CurrentY != PreviousY)
+        int currentY = 0;
+        int previousY = -1;
+        while (currentY != previousY)
         {
-            PreviousY = CurrentY;
+            previousY = currentY;
             new Actions(Driver).ScrollToElement(footer).Perform();
-            CurrentY = footer.Location.Y;
+            currentY = footer.Location.Y;
         }
 
         return this;
@@ -45,4 +45,20 @@ public sealed class IndexPage : BasePage
         WaitAndClick(LinkTextCodeOfEthicalConduct);
         return this;
     }
+
+    public string[] WaitDownload(string download)
+    {
+       
+        return Wait.Until(_ =>
+        {  var files = Directory.GetFiles(download);
+            return files.Length >= 1 && !files.Any(f => f.EndsWith(".crdownload")) ? files :null ;
+        }
+            );
+        
+    }
+    public bool IsFileDownloaded(string fileName,string downloadDir)=>(WaitDownload(downloadDir).Any(f => Path.GetFileName(f) == fileName));
+
+
+    
+    
 }
