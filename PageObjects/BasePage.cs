@@ -33,9 +33,7 @@ public abstract class BasePage
         int waitSeconds = int.TryParse(config[WaitSecondsKey], out var result) ? result : DefaultWaitSeconds;
         Wait = new WebDriverWait(driver, TimeSpan.FromSeconds(waitSeconds));
         Wait.IgnoreExceptionTypes(
-            typeof(ElementNotInteractableException),
-            typeof(StaleElementReferenceException),
-            typeof(ElementClickInterceptedException));
+            typeof(ElementNotInteractableException));
     }
 
     public T CloseCookieBanner<T>() where T : BasePage
@@ -48,12 +46,23 @@ public abstract class BasePage
 
     protected void WaitAndClick(By by)
     {
+        IWebElement el = WaitForDisplay(by);
         Wait.Until(d =>
         {
-            IWebElement? el = d.FindElements(by)
-                .FirstOrDefault(e => e is { Displayed: true, Enabled: true });
-            if (el == null) return false;
-            el.Click();
+            try
+            {
+                el.Click();
+            }
+            catch (StaleElementReferenceException)
+            {
+                el = WaitForDisplay(by);
+                return false;
+            }
+            catch (ElementClickInterceptedException)
+            {
+                return false;
+            }
+
             return true;
         });
     }
