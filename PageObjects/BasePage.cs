@@ -38,10 +38,11 @@ public abstract class BasePage
             typeof(ElementClickInterceptedException));
     }
 
-    public void CloseCookieBanner()
+    public T CloseCookieBanner<T>() where T : BasePage
     {
         WaitAndClick(_acceptCookiesButton);
         Wait.Until(d => !d.FindElements(_cookiesBanner).Any(e => e.Displayed));
+        return (T)this;
     }
 
 

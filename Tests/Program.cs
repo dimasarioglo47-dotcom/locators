@@ -24,22 +24,20 @@ public class RemoteJobSearchTests
     [TestCase("Python", "Ukraine")]
     public void RemoteJobSearch_ByCountryAndLanguage_LeadsToApplyForm(string programLanguage, string country)
     {
-        _indexPage.CloseCookieBanner();
+        _indexPage.CloseCookieBanner<IndexPage>();
         CareersPage careersPage = _indexPage.NavigateToCareers();
-        JobsPage jobsPage = careersPage.NavigateToJobs();
-        jobsPage.CloseCookieBanner();
-        jobsPage.SelectCountry(country);
-        jobsPage.ClickRemoteCheckbox();
-        jobsPage.InputProgramLanguage(programLanguage);
-        jobsPage.ClickSubmit();
-        jobsPage.SelectLastJob();
+        JobsPage jobsPage = careersPage
+            .NavigateToJobs()
+            .CloseCookieBanner<JobsPage>()
+            .SelectCountry(country)
+            .ClickRemoteCheckbox()
+            .InputProgramLanguage(programLanguage)
+            .ClickSubmit()
+            .SelectLastJob();
         ApplicationPage applicationPage = jobsPage.ClickApply();
         Assert.That(applicationPage.IsApplicationFormDisplayed(), Is.True);
     }
 
     [TearDown]
-    public void TearDown()
-    {
-        _driver.Dispose();
-    }
+    public void TearDown() => _driver.Dispose();
 }

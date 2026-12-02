@@ -22,7 +22,7 @@ public sealed class JobsPage : BasePage
     {
     }
 
-    public void SelectCountry(string country)
+    public JobsPage SelectCountry(string country)
     {
         WaitAndClick(_showTheList);
         var input = Wait.Until(webDriver =>
@@ -34,27 +34,32 @@ public sealed class JobsPage : BasePage
         input.Clear();
         input.SendKeys(country);
         input.SendKeys(Keys.Enter);
+        return this;
     }
 
-    public void ClickRemoteCheckbox()
+    public JobsPage ClickRemoteCheckbox()
     {
         WaitAndClick(_remoteCheckbox);
+        return this;
     }
 
-    public void InputProgramLanguage(string programLanguage)
+    public JobsPage InputProgramLanguage(string programLanguage)
     {
         Wait.Until(webDriver => webDriver.FindElement(_languageInput))
             .SendKeys(programLanguage);
+        return this;
     }
 
-    public void ClickSubmit()
+    public JobsPage ClickSubmit()
     {
         WaitAndClick(_submitSearchButton);
+        return this;
     }
 
-    public void SelectLastJob()
+    public JobsPage SelectLastJob()
     {
         WaitAndClick(_lastJobCard);
+        return this;
     }
 
     public ApplicationPage ClickApply()
