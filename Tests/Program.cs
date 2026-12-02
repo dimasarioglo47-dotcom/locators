@@ -32,12 +32,12 @@ public class RemoteJobSearchTests
      [TestCase("Python", "Ukraine")]
     public void RemoteJobSearch_ByCountryAndLanguage_LeadsToApplyForm(string programLanguage, string country)
      {
-        _indexPage.CloseCookieBanner<IndexPage>();
+        _indexPage.CloseCookieBanner();
         JobsPage jobsPage = _indexPage.NavigateToCareers()
-            .NavigateToJobs()
-            .CloseCookieBanner<JobsPage>()
-             .SelectCountry(country)
-             .ClickRemoteCheckbox()
+            .NavigateToJobs();
+        jobsPage.CloseCookieBanner();
+        jobsPage.SelectCountry(country)
+            .ClickRemoteCheckbox()
             .InputProgramLanguage(programLanguage)
             .ClickSubmit()
             .SelectLastJob();

@@ -36,17 +36,17 @@ public abstract class BasePage
             typeof(ElementNotInteractableException));
     }
 
-    public T CloseCookieBanner<T>() where T : BasePage
+    public void CloseCookieBanner() 
     {
         WaitAndClick(_acceptCookiesButton);
         Wait.Until(d => !d.FindElements(_cookiesBanner).Any(e => e.Displayed));
-        return (T)this;
+        
     }
 
 
     protected void WaitAndClick(By by)
     {
-        IWebElement el = WaitForDisplay(by);
+        IWebElement el = WaitForDisplayedAndEnabled(by);
         Wait.Until(d =>
         {
             try
@@ -55,7 +55,7 @@ public abstract class BasePage
             }
             catch (StaleElementReferenceException)
             {
-                el = WaitForDisplay(by);
+                el = WaitForDisplayedAndEnabled(by);
                 return false;
             }
             catch (ElementClickInterceptedException)
@@ -66,7 +66,7 @@ public abstract class BasePage
             return true;
         });
     }
-    protected IWebElement WaitForDisplay(By by)
+    protected IWebElement WaitForDisplayedAndEnabled(By by)
     {
         IWebElement el = Wait.Until(d =>
             d.FindElements(by)

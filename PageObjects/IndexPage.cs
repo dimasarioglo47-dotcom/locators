@@ -27,7 +27,7 @@ public sealed class IndexPage : BasePage
 
     public IndexPage MoveToFooter()
     {
-        IWebElement footer = WaitForDisplay(Footer);
+        IWebElement footer = WaitForDisplayedAndEnabled(Footer);
         int currentY = 0;
         int previousY = -1;
         while (currentY != previousY)
