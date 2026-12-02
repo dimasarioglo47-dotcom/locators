@@ -16,7 +16,6 @@ public class RemoteJobSearchTests
     public void SetUp()
     {
         downloadDir = Path.Combine(Path.GetTempPath(), "downloads");
-        DirectoryInfo download=Directory.CreateDirectory(downloadDir);
         var option = new ChromeOptions();
         option.AddUserProfilePreference("download.default_directory", downloadDir);
         option.AddUserProfilePreference("download.prompt_for_download", false);
@@ -33,10 +32,12 @@ public class RemoteJobSearchTests
     public void RemoteJobSearch_ByCountryAndLanguage_LeadsToApplyForm(string programLanguage, string country)
      {
         _indexPage.CloseCookieBanner();
-        JobsPage jobsPage = _indexPage.NavigateToCareers()
+        JobsPage jobsPage = _indexPage
+            .NavigateToCareers()
             .NavigateToJobs();
         jobsPage.CloseCookieBanner();
-        jobsPage.SelectCountry(country)
+        jobsPage
+            .SelectCountry(country)
             .ClickRemoteCheckbox()
             .InputProgramLanguage(programLanguage)
             .ClickSubmit()
@@ -45,11 +46,17 @@ public class RemoteJobSearchTests
          Assert.That(applicationPage.IsApplicationFormDisplayed(), Is.True);
     }
 
-    [Test]
-    public void Test2()
+    [Test] 
+    public void ValidateFile()
     {
-       bool result=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded("Code_of_Ethical_Conduct.pdf",downloadDir);
+        const string file = "Code_of_Ethical_Conduct.pdf";
+       bool result=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded(file,downloadDir);
        Assert.That(result,Is.True);
+    }
+    [Test] 
+    public void ValidateTitle()
+    {
+        _indexPage.SelectInsights().Carusel();
     }
 
     [TearDown]

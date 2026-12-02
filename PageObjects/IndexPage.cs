@@ -8,9 +8,9 @@ public sealed class IndexPage : BasePage
     //locators
     private static readonly By LinkTextCareers = By.LinkText("Careers");
     private static readonly By Footer = By.TagName("footer");
-
-    private static readonly By LinkTextCodeOfEthicalConduct =
-        By.XPath("//a[contains(.,'Code of Ethical Conduct (PDF)')]");
+    private static readonly By LinkTextCodeOfEthicalConduct = By.XPath("//a[contains(.,'Code of Ethical Conduct (PDF)')]");
+    private static readonly By LinkTextInsights = By.LinkText("Insights");
+    private static readonly By Slide = By.ClassName("owl-stage-outer");
 
 
     public IndexPage(IWebDriver driver) : base(driver)
@@ -57,6 +57,25 @@ public sealed class IndexPage : BasePage
         
     }
     public bool IsFileDownloaded(string fileName,string downloadDir)=>(WaitDownload(downloadDir).Any(f => Path.GetFileName(f) == fileName));
+
+    public IndexPage SelectInsights()
+    {
+     WaitAndClick(LinkTextInsights);
+     return this;
+    }
+    public IndexPage Carusel()
+    {
+        IWebElement webElement = WaitForDisplayedAndEnabled(Slide);
+        new Actions(Driver)
+            .ClickAndHold(webElement)
+            .MoveByOffset(-100, 0)
+            .MoveByOffset(-100, 0)
+            .MoveByOffset(-100, 0)
+            .Release()
+            .Perform();
+
+        return this;
+    }
 
 
     
