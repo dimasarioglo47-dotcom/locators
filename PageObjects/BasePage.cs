@@ -57,4 +57,12 @@ public abstract class BasePage
             return true;
         });
     }
+
+    protected IWebElement WaitForDisplay(By by)
+    {
+        IWebElement el = Wait.Until(d =>
+            d.FindElements(by)
+                .FirstOrDefault(e => e is { Displayed: true, Enabled: true }));
+        return el;
+    }
 }

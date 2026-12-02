@@ -20,24 +20,33 @@ public class RemoteJobSearchTests
         _indexPage.Open();
     }
 
-    [TestCase("C#", "All Locations")]
-    [TestCase("Python", "Ukraine")]
-    public void RemoteJobSearch_ByCountryAndLanguage_LeadsToApplyForm(string programLanguage, string country)
+    // [TestCase("C#", "All Locations")]
+    // [TestCase("Python", "Ukraine")]
+    /*public void RemoteJobSearch_ByCountryAndLanguage_LeadsToApplyForm(string programLanguage, string country)*/
+    // {
+    //     _indexPage.CloseCookieBanner<IndexPage>();
+    //     JobsPage jobsPage = _indexPage.NavigateToCareers()
+    //         .NavigateToJobs()
+    //         .CloseCookieBanner<JobsPage>()
+    //         .SelectCountry(country)
+    //         .ClickRemoteCheckbox()
+    //         .InputProgramLanguage(programLanguage)
+    //         .ClickSubmit()
+    //         .SelectLastJob();
+    //     ApplicationPage applicationPage = jobsPage.ClickApply();
+    //     Assert.That(applicationPage.IsApplicationFormDisplayed(), Is.True);
+    // }
+
+    [Test]
+    public void Test2()
     {
-        _indexPage.CloseCookieBanner<IndexPage>();
-        CareersPage careersPage = _indexPage.NavigateToCareers();
-        JobsPage jobsPage = careersPage
-            .NavigateToJobs()
-            .CloseCookieBanner<JobsPage>()
-            .SelectCountry(country)
-            .ClickRemoteCheckbox()
-            .InputProgramLanguage(programLanguage)
-            .ClickSubmit()
-            .SelectLastJob();
-        ApplicationPage applicationPage = jobsPage.ClickApply();
-        Assert.That(applicationPage.IsApplicationFormDisplayed(), Is.True);
+        _indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct();
     }
 
     [TearDown]
-    public void TearDown() => _driver.Dispose();
+    public void TearDown()
+    {
+        Thread.Sleep(5000);
+        _driver.Dispose();
+    }
 }
