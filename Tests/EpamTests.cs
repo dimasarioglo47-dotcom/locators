@@ -63,7 +63,7 @@ public class EpamTests
     public void ValidateTitle()
     {
         bool result = _indexPage
-            .SelectInsights().Carusel().NoteString(out var saveString).ClickOnTheReadMore().IsMatchesNames(saveString);
+            .SelectInsights().SwipeCarousel().NoteString(out var saveString).ClickOnTheReadMore().IsMatchesNames(saveString);
         Assert.That(result,Is.True);
     }
 

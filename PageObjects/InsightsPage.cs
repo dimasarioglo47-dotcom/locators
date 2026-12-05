@@ -6,7 +6,7 @@ namespace JobSearchAutomation.Tests;
 public sealed class InsightsPage:BasePage
 {
     //const
-    private const int steps = 2;
+    private const int SwipeSteps = 2;
     //locators
     private static readonly By Slide = By.ClassName("owl-stage-outer");
     private static readonly By SlideText = By.XPath("//div[contains(@class,'owl-item') and contains(@class,'active')]//span");
@@ -16,13 +16,13 @@ public sealed class InsightsPage:BasePage
     public InsightsPage(IWebDriver driver) : base(driver)
     {
     }
-    public InsightsPage Carusel()
+    public InsightsPage SwipeCarousel()
     {
         IWebElement element = WaitForDisplayedAndEnabled(Slide);
         int move = -(element.Size.Width/2);
-        int step = move / steps;
+        int step = move / SwipeSteps;
         var actions = new Actions(Driver).ClickAndHold(element);
-        for (int i = 0; i < steps; i++)
+        for (int i = 0; i < SwipeSteps; i++)
         {
             actions.MoveByOffset(step,0);
 
