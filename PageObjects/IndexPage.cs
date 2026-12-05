@@ -10,8 +10,8 @@ public sealed class IndexPage : BasePage
     private static readonly By Footer = By.TagName("footer");
     private static readonly By LinkTextCodeOfEthicalConduct = By.XPath("//a[contains(.,'Code of Ethical Conduct (PDF)')]");
     private static readonly By LinkTextInsights = By.LinkText("Insights");
-    private static readonly By Slide = By.ClassName("owl-stage-outer");
-    private static readonly By SlideText = By.XPath("//div[@class='owl-item']//span");
+    private static readonly By Slide = By.ClassName("owl-stage");
+    private static readonly By SlideText = By.XPath("//div[contains(@class,'owl-item') and contains(@class,'active')]//span");
 
 
     public IndexPage(IWebDriver driver) : base(driver)
@@ -70,11 +70,10 @@ public sealed class IndexPage : BasePage
         for (int i = 0; i < 3; i++)
         {
             IWebElement webElement = WaitForDisplayedAndEnabled(Slide);
+            int move  = -(webElement.Size.Width / 2);
             new Actions(Driver)
                 .ClickAndHold(webElement)
-                .MoveByOffset(-100, 0)
-                .MoveByOffset(-100, 0)
-                .MoveByOffset(-100, 0)
+                .MoveByOffset(move, 0)
                 .Release()
                 .Perform();
 
