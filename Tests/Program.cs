@@ -15,8 +15,9 @@ public class RemoteJobSearchTests
     [SetUp]
     public void SetUp()
     {
-        downloadDir = Path.Combine(Path.GetTempPath(), "downloads");
+        downloadDir = Path.Combine(Path.GetTempPath(), "downloads",Guid.NewGuid().ToString());
         var option = new ChromeOptions();
+        Directory.CreateDirectory(downloadDir);
         option.AddUserProfilePreference("download.default_directory", downloadDir);
         option.AddUserProfilePreference("download.prompt_for_download", false);
         option.AddUserProfilePreference("plugins.always_open_pdf_externally", true);
