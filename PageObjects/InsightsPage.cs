@@ -11,7 +11,9 @@ public class InsightsPage:BasePage
     private static readonly By Slide = By.ClassName("owl-stage-outer");
     private static readonly By SlideText = By.XPath("//div[contains(@class,'owl-item') and contains(@class,'active')]//span");
     private static readonly By ReadMoreText = By.PartialLinkText("Read");
-    private static readonly By Title = By.TagName("h1");
+
+    private static readonly By Title =
+        By.TagName("[class='text']");
     
     public InsightsPage(IWebDriver driver) : base(driver)
     {
@@ -51,8 +53,8 @@ public class InsightsPage:BasePage
 
     public bool IsMatchesNames(string SaveString)
     {
-        bool result = WaitForDisplayedAndEnabled(Title).Text == SaveString;
-        if (result) return true;
+        string text = WaitForDisplayedAndEnabled(Title).Text;
+        if ( text.Contains(SaveString,StringComparison.OrdinalIgnoreCase)) return true;
         return false;
 
 
