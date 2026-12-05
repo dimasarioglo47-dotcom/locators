@@ -11,6 +11,7 @@ public sealed class IndexPage : BasePage
     private static readonly By LinkTextCodeOfEthicalConduct = By.XPath("//a[contains(.,'Code of Ethical Conduct (PDF)')]");
     private static readonly By LinkTextInsights = By.LinkText("Insights");
     private static readonly By Slide = By.ClassName("owl-stage-outer");
+    private static readonly By SlideText = By.XPath("//div[@class='owl-item']//span");
 
 
     public IndexPage(IWebDriver driver) : base(driver)
@@ -65,16 +66,30 @@ public sealed class IndexPage : BasePage
     }
     public IndexPage Carusel()
     {
-        IWebElement webElement = WaitForDisplayedAndEnabled(Slide);
-        new Actions(Driver)
-            .ClickAndHold(webElement)
-            .MoveByOffset(-100, 0)
-            .MoveByOffset(-100, 0)
-            .MoveByOffset(-100, 0)
-            .Release()
-            .Perform();
+       
+        for (int i = 0; i < 3; i++)
+        {
+            IWebElement webElement = WaitForDisplayedAndEnabled(Slide);
+            new Actions(Driver)
+                .ClickAndHold(webElement)
+                .MoveByOffset(-100, 0)
+                .MoveByOffset(-100, 0)
+                .MoveByOffset(-100, 0)
+                .Release()
+                .Perform();
+
+        }
+    
 
         return this;
+    }
+
+    public IndexPage NoteString()
+    {
+        string savestring = WaitForDisplayedAndEnabled(SlideText).Text;
+        Console.WriteLine(savestring);
+        return this;
+
     }
 
 

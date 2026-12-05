@@ -57,7 +57,8 @@ public class RemoteJobSearchTests
     [Test] 
     public void ValidateTitle()
     {
-        _indexPage.SelectInsights().Carusel();
+        _indexPage
+            .SelectInsights().Carusel().NoteString();
     }
 
     [TearDown]
