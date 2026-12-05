@@ -1,11 +1,12 @@
-﻿using NUnit.Framework;
+﻿using JobSearchAutomation.Tests;
+using NUnit.Framework;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 
-namespace JobSearchAutomation.Tests;
+namespace selenium.Tests;
 
 [TestFixture]
-public class RemoteJobSearchTests
+public class EpamTests
 {
     //const
     private const string Filename = "Code_of_Ethical_Conduct.pdf";
