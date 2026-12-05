@@ -1,4 +1,5 @@
 using OpenQA.Selenium;
+using OpenQA.Selenium.DevTools.V157.Debugger;
 using OpenQA.Selenium.Interactions;
 
 namespace JobSearchAutomation.Tests;
@@ -10,8 +11,7 @@ public sealed class IndexPage : BasePage
     private static readonly By Footer = By.TagName("footer");
     private static readonly By LinkTextCodeOfEthicalConduct = By.XPath("//a[contains(.,'Code of Ethical Conduct (PDF)')]");
     private static readonly By LinkTextInsights = By.LinkText("Insights");
-    private static readonly By Slide = By.ClassName("owl-stage-outer");
-    private static readonly By SlideText = By.XPath("//div[contains(@class,'owl-item') and contains(@class,'active')]//span");
+ 
 
 
     public IndexPage(IWebDriver driver) : base(driver)
@@ -59,39 +59,9 @@ public sealed class IndexPage : BasePage
     }
     public bool IsFileDownloaded(string fileName,string downloadDir)=>(WaitDownload(downloadDir).Any(f => Path.GetFileName(f) == fileName));
 
-    public IndexPage SelectInsights()
+    public InsightsPage SelectInsights()
     {
      WaitAndClick(LinkTextInsights);
-     return this;
+     return new InsightsPage(Driver);
     }
-    public IndexPage Carusel()
-    {
-       
-        for (int i = 0; i < 3; i++)
-        {
-            IWebElement webElement = WaitForDisplayedAndEnabled(Slide);
-            int move  = -(webElement.Size.Width / 2);
-            new Actions(Driver)
-                .ClickAndHold(webElement)
-                .MoveByOffset(move, 0)
-                .Release()
-                .Perform();
-
-        }
-    
-
-        return this;
-    }
-
-    public IndexPage NoteString()
-    {
-        string savestring = WaitForDisplayedAndEnabled(SlideText).Text;
-        Console.WriteLine(savestring);
-        return this;
-
-    }
-
-
-    
-    
 }
