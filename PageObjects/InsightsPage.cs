@@ -8,6 +8,7 @@ public class InsightsPage:BasePage
     //locators
     private static readonly By Slide = By.ClassName("owl-stage-outer");
     private static readonly By SlideText = By.XPath("//div[contains(@class,'owl-item') and contains(@class,'active')]//span");
+    private static readonly By ReadMoreText = By.PartialLinkText("Read");
     
     public InsightsPage(IWebDriver driver) : base(driver)
     {
@@ -24,7 +25,7 @@ public class InsightsPage:BasePage
         {
             action.MoveByOffset(step, 0);
         }
-        action.Release().Perform();
+        action.Release().Pause(TimeSpan.FromSeconds(3)).Perform();
         
 
 
@@ -41,6 +42,7 @@ public class InsightsPage:BasePage
 
     public InsightsPage ClickOnTheReadMore()
     {
-        
+        WaitAndClick(ReadMoreText);
+        return this;
     }
 }
