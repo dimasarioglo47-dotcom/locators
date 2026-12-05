@@ -7,18 +7,22 @@ namespace JobSearchAutomation.Tests;
 [TestFixture]
 public class RemoteJobSearchTests
 {
+    //const
+    private const string Filename = "Code_of_Ethical_Conduct.pdf";
+    
     private IWebDriver _driver = null!;
     private IndexPage _indexPage = null!;
-    private string downloadDir = null!;
+    private string _downloadDir = null!;
+    
 
 
     [SetUp]
     public void SetUp()
     {
-        downloadDir = Path.Combine(Path.GetTempPath(), "downloads",Guid.NewGuid().ToString());
+        _downloadDir = Path.Combine(Path.GetTempPath(), "downloads",Guid.NewGuid().ToString());
         var option = new ChromeOptions();
-        Directory.CreateDirectory(downloadDir);
-        option.AddUserProfilePreference("download.default_directory", downloadDir);
+        Directory.CreateDirectory(_downloadDir);
+        option.AddUserProfilePreference("download.default_directory", _downloadDir);
         option.AddUserProfilePreference("download.prompt_for_download", false);
         option.AddUserProfilePreference("plugins.always_open_pdf_externally", true);
         _driver = new ChromeDriver(option);
@@ -50,8 +54,8 @@ public class RemoteJobSearchTests
     [Test] 
     public void ValidateFile()
     {
-        const string file = "Code_of_Ethical_Conduct.pdf";
-       bool result=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded(file,downloadDir);
+        const string file = Filename;
+       bool result=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded(file,_downloadDir);
        Assert.That(result,Is.True);
     }
     [Test] 

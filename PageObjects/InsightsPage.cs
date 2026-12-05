@@ -5,8 +5,7 @@ namespace JobSearchAutomation.Tests;
 
 public class InsightsPage:BasePage
 {
-    //
-    private static string SaveString { get; set; }
+
     //locators
     private static readonly By Slide = By.ClassName("owl-stage-outer");
     private static readonly By SlideText = By.XPath("//div[contains(@class,'owl-item') and contains(@class,'active')]//span");
@@ -18,9 +17,8 @@ public class InsightsPage:BasePage
     }
     public InsightsPage Carusel()
     {
-
-        IWebElement webElement = WaitForDisplayedAndEnabled(Slide);
-        int move  = -(webElement.Size.Width / 2);
+        IWebElement webElement = WaitForDisplayedAndEnabled(Slide); 
+        int move = -(webElement.Size.Width / 2);
         const int steps = 2;
         int step = move / steps;
         var action = new Actions(Driver).ClickAndHold(webElement);
@@ -29,7 +27,6 @@ public class InsightsPage:BasePage
             action.MoveByOffset(step, 0);
         }
         action.Release().Pause(TimeSpan.FromSeconds(3)).Perform();
-        
 
 
 
