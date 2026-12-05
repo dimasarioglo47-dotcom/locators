@@ -5,10 +5,13 @@ namespace JobSearchAutomation.Tests;
 
 public class InsightsPage:BasePage
 {
+    //
+    private static string SaveString { get; set; }
     //locators
     private static readonly By Slide = By.ClassName("owl-stage-outer");
     private static readonly By SlideText = By.XPath("//div[contains(@class,'owl-item') and contains(@class,'active')]//span");
     private static readonly By ReadMoreText = By.PartialLinkText("Read");
+    private static readonly By Title = By.TagName("h1");
     
     public InsightsPage(IWebDriver driver) : base(driver)
     {
@@ -32,10 +35,10 @@ public class InsightsPage:BasePage
 
         return this;
     }
-    public InsightsPage NoteString()
+    public InsightsPage NoteString(out string SaveString)
     {
-        string saveString = WaitForDisplayedAndEnabled(SlideText).Text;
-        Console.WriteLine(saveString);
+        SaveString = WaitForDisplayedAndEnabled(SlideText).Text;
+        Console.WriteLine(SaveString);
         return this;
 
     }
@@ -44,5 +47,14 @@ public class InsightsPage:BasePage
     {
         WaitAndClick(ReadMoreText);
         return this;
+    }
+
+    public bool IsMatchesNames(string SaveString)
+    {
+        bool result = WaitForDisplayedAndEnabled(Title).Text == SaveString;
+        if (result) return true;
+        return false;
+
+
     }
 }

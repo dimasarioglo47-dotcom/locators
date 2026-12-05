@@ -57,14 +57,14 @@ public class RemoteJobSearchTests
     [Test] 
     public void ValidateTitle()
     {
-        _indexPage
-            .SelectInsights().Carusel().NoteString().ClickOnTheReadMore();
+        bool result = _indexPage
+            .SelectInsights().Carusel().NoteString(out var saveString).ClickOnTheReadMore().IsMatchesNames(saveString);
+        Assert.That(result,Is.True);
     }
 
     [TearDown]
     public void TearDown()
     {
-        Thread.Sleep(5000);
         _driver.Dispose();
     }
 }
