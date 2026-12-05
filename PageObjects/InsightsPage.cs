@@ -11,9 +11,7 @@ public class InsightsPage:BasePage
     private static readonly By Slide = By.ClassName("owl-stage-outer");
     private static readonly By SlideText = By.XPath("//div[contains(@class,'owl-item') and contains(@class,'active')]//span");
     private static readonly By ReadMoreText = By.PartialLinkText("Read");
-
-    private static readonly By Title =
-        By.TagName("[class='text']");
+    private static readonly By Title = By.ClassName("text");
     
     public InsightsPage(IWebDriver driver) : base(driver)
     {
