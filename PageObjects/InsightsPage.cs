@@ -34,9 +34,10 @@ public sealed class InsightsPage:BasePage
                 actions.MoveByOffset(step, 0);
 
             }
-            actions.Release();
+            actions.Release().Perform();;
+
             Wait.Until(_ => a != ActiveSlide);
-            actions.Perform();
+            
         }
 
         return this;
