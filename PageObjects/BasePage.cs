@@ -14,7 +14,7 @@ public abstract class BasePage
     private const int Attempts = 2;
     
     //readonly
-    private readonly TimeSpan _timeForSleepMicroSeconds = TimeSpan.FromMicroseconds(300);
+    private readonly TimeSpan _timeForSleepMicroSeconds = TimeSpan.FromMilliseconds(300);
     protected readonly IWebDriver Driver;
 
     //locators
