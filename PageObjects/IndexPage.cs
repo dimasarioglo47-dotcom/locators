@@ -1,5 +1,4 @@
 using OpenQA.Selenium;
-using OpenQA.Selenium.DevTools.V157.Debugger;
 using OpenQA.Selenium.Interactions;
 
 namespace JobSearchAutomation.Tests;

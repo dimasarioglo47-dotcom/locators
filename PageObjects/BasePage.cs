@@ -44,27 +44,38 @@ public abstract class BasePage
     }
 
 
-    protected void WaitAndClick(By by)
+    protected bool WaitAndClick(By by)
     {
         IWebElement el = WaitForDisplayedAndEnabled(by);
-        Wait.Until(d =>
+        try
         {
-            try
+            Wait.Until(_ =>
             {
-                el.Click();
-            }
-            catch (StaleElementReferenceException)
-            {
-                el = WaitForDisplayedAndEnabled(by);
-                return false;
-            }
-            catch (ElementClickInterceptedException)
-            {
-                return false;
-            }
+                try
+                {
+                    el.Click();
+                }
+                catch (StaleElementReferenceException)
+                {
+                    el = WaitForDisplayedAndEnabled(by);
+                    return false;
+                }
+                catch (ElementClickInterceptedException)
+                {
+                    return false;
+                }
 
+                return true;
+            });
             return true;
-        });
+
+        }
+        catch (WebDriverTimeoutException )
+        {
+            return false;
+        }
+
+   
     }
     protected IWebElement WaitForDisplayedAndEnabled(By by)
     {
