@@ -1,4 +1,5 @@
 ﻿using JobSearchAutomation.Tests;
+using Microsoft.VisualStudio.TestPlatform.ObjectModel;
 using NUnit.Framework;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
@@ -15,8 +16,7 @@ public class EpamTests
     private IndexPage _indexPage = null!;
     private string _downloadDir = null!;
     
-
-
+    
     [SetUp]
     public void SetUp()
     {
@@ -27,9 +27,7 @@ public class EpamTests
         option.AddUserProfilePreference("download.prompt_for_download", false);
         option.AddUserProfilePreference("plugins.always_open_pdf_externally", true);
         _driver = new ChromeDriver(option);
-       
         _indexPage = new IndexPage(_driver);
-
         _indexPage.Open();
     }
 
@@ -51,12 +49,12 @@ public class EpamTests
         ApplicationPage applicationPage = jobsPage.ClickApply();
          Assert.That(applicationPage.IsApplicationFormDisplayed(), Is.True);
     }
-
-    [Test] 
-    public void ValidateFile()
+    
+    [TestCase("Code_of_Ethical_Conduct.pdf")]
+    public void ValidateFile(string filename)
     {
-        const string file = Filename;
-       bool result=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded(file,_downloadDir);
+        
+       bool result=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded(filename,_downloadDir);
        Assert.That(result,Is.True);
     }
     [Test] 
