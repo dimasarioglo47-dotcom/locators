@@ -11,7 +11,10 @@ public abstract class BasePage
     private const string BaseUrlKey = "BaseUrl";
     private const string WaitSecondsKey = "Seconds";
     private const int DefaultWaitSeconds = 10;
-
+    private const int Attempts = 2;
+    
+    //readonly
+    private readonly TimeSpan _timeForSleepMicroSeconds = TimeSpan.FromMicroseconds(300);
     protected readonly IWebDriver Driver;
 
     //locators
@@ -44,39 +47,33 @@ public abstract class BasePage
     }
 
 
-    protected bool WaitAndClick(By by)
+    protected void WaitAndClick(By by)
     {
-        IWebElement el = WaitForDisplayedAndEnabled(by);
-        try
-        {
-            Wait.Until(_ =>
+        IWebElement el = WaitForDisplayedAndEnabled(by); 
+        int counter = 0;
+
+       while(true)
+       {
+           counter++;
+            try
             {
-                try
-                {
-                    el.Click();
-                }
-                catch (StaleElementReferenceException)
-                {
-                    el = WaitForDisplayedAndEnabled(by);
-                    return false;
-                }
-                catch (ElementClickInterceptedException)
-                {
-                    return false;
-                }
+                el.Click();
+                return;
+            }
+            catch (StaleElementReferenceException) when(counter<Attempts)
+            {
+                el = WaitForDisplayedAndEnabled(by);
 
-                return true;
-            });
-            return true;
-
-        }
-        catch (WebDriverTimeoutException )
-        {
-            return false;
+            }
+            catch (ElementClickInterceptedException)when(counter<Attempts)
+            {
+                Thread.Sleep(_timeForSleepMicroSeconds);
+                el = WaitForDisplayedAndEnabled(by);
+            }
         }
 
-   
     }
+
     protected IWebElement WaitForDisplayedAndEnabled(By by)
     {
         IWebElement el = Wait.Until(d =>
