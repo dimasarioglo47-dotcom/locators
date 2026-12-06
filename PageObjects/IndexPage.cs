@@ -11,6 +11,8 @@ public sealed class IndexPage : BasePage
     private static readonly By Footer = By.TagName("footer");
     private static readonly By LinkTextCodeOfEthicalConduct = By.XPath("//a[contains(.,'Code of Ethical Conduct (PDF)')]");
     private static readonly By LinkTextInsights = By.LinkText("Insights");
+    //const 
+    private const string PartialDownloadExtension = ".crdownload";
  
 
 
@@ -47,12 +49,12 @@ public sealed class IndexPage : BasePage
         return this;
     }
 
-    public string[] WaitDownload(string download)
+    private string[] WaitDownload(string download)
     {
        
         return Wait.Until(_ =>
         {  var files = Directory.GetFiles(download);
-            return files.Length >= 1 && !files.Any(f => f.EndsWith(".crdownload")) ? files :null ;
+            return files.Length >= 1 && !files.Any(f => f.EndsWith(PartialDownloadExtension)) ? files :null ;
         }
             );
         
