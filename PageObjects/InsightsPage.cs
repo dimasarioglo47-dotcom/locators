@@ -12,7 +12,7 @@ public sealed class InsightsPage:BasePage
     //locators
     private static readonly By Slide = By.ClassName("owl-stage-outer");
     private static readonly By SlideText = By.XPath("//div[contains(@class,'owl-item') and contains(@class,'active')]//span");
-    private static readonly By ReadMoreText = By.PartialLinkText("Read");
+    private static readonly By ReadMoreText = By.CssSelector("div.owl-item.active a");
     private static readonly By PageTitle = By.XPath("//h1//span/span");
     private IWebElement ActiveSlide => WaitForDisplayedAndEnabled(SlideText);
 

@@ -9,8 +9,7 @@ namespace selenium.Tests;
 [TestFixture]
 public class EpamTests
 {
-    //const
-    private const string Filename = "Code_of_Ethical_Conduct.pdf";
+
     
     private IWebDriver _driver = null!;
     private IndexPage _indexPage = null!;
@@ -63,12 +62,12 @@ public class EpamTests
         InsightsPage insightsPage =_indexPage
             .SelectInsights().SwipeCarousel(5).NoteString(out var saveLinkValue, out var slideText)
             .ClickOnTheReadMore();
-        bool urlresult = insightsPage.IsCurrentUrl(saveLinkValue);
-        bool titleresult = insightsPage.IsTheTitle(slideText);
+        bool urlResult = insightsPage.IsCurrentUrl(saveLinkValue);
+        bool titleResult = insightsPage.IsTheTitle(slideText);
         Assert.Multiple(() =>
         {
-            Assert.That(urlresult, Is.True);
-            Assert.That(titleresult, Is.True);
+            Assert.That(urlResult, Is.True);
+            Assert.That(titleResult, Is.True);
         });
     }
 
