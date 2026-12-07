@@ -20,10 +20,10 @@ public sealed class InsightsPage:BasePage
     {
     }
     
-    public InsightsPage SwipeCarousel(int maxSwipes = 6)
+    public InsightsPage SwipeCarousel(int swipesCount = 5)
     {
         
-        for(int j =0;j<maxSwipes;j++)
+        for(int j =0;j<swipesCount;j++)
         {
             var before = ActiveSlide.Text;
             SwipeOnce();
@@ -90,8 +90,16 @@ public sealed class InsightsPage:BasePage
 
     private string GetTitle()
     {
-        IWebElement? h1 =Driver.FindElements(H1PageTitle).FirstOrDefault(e => e.Displayed);
-        return h1 is not null ? h1.Text.Trim() : WaitForDisplayedAndEnabled(TextTitle).Text.Trim();
+        try
+        {
+           return WaitForDisplayedAndEnabled(H1PageTitle).Text.Trim();
+        }
+        catch (WebDriverTimeoutException)
+        {
+            return WaitForDisplayedAndEnabled(TextTitle).Text.Trim();
+
+        }
+        
     }
     
 
