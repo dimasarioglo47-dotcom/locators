@@ -28,7 +28,6 @@ public sealed class InsightsPage:BasePage
             var before = ActiveSlide.Text;
             SwipeOnce();
             Wait.Until(_ => before != ActiveSlide.Text);
-            if (before.Equals(ActiveSlide.Text, StringComparison.OrdinalIgnoreCase)) return this;
         }
 
         return this;
