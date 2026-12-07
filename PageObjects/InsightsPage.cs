@@ -13,7 +13,7 @@ public sealed class InsightsPage:BasePage
     private static readonly By Slide = By.ClassName("owl-stage-outer");
     private static readonly By SlideText = By.XPath("//div[contains(@class,'owl-item') and contains(@class,'active')]//span");
     private static readonly By ReadMoreText = By.PartialLinkText("Read");
-    private static readonly By PageTitle = By.ClassName("text");
+    private static readonly By PageTitle = By.XPath("//h1//span/span");
     private IWebElement ActiveSlide => WaitForDisplayedAndEnabled(SlideText);
 
 
@@ -67,22 +67,25 @@ public sealed class InsightsPage:BasePage
             return Wait.Until(d => new Uri(d.Url).AbsolutePath.Equals(url.AbsolutePath,StringComparison.OrdinalIgnoreCase));
 
         }
-        catch(TimeoutException)
+        catch(WebDriverTimeoutException)
         {
             return false;
         }
     }
-    public bool IsTheTitle(string SlideText)
+    public bool IsTheTitle(string saveSlideText)
     {
         try
         {
             string titleText = WaitForDisplayedAndEnabled(PageTitle).Text;
-            return titleText.Equals(SlideText,StringComparison.OrdinalIgnoreCase) || titleText.Contains(SlideText,StringComparison.OrdinalIgnoreCase);
+            return titleText.Contains(saveSlideText,StringComparison.OrdinalIgnoreCase);
 
         }
-        catch(TimeoutException)
+        catch(WebDriverTimeoutException)
         {
             return false;
         }
     }
+
+
+
 }

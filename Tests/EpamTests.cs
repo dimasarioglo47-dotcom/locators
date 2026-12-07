@@ -63,9 +63,13 @@ public class EpamTests
         InsightsPage insightsPage =_indexPage
             .SelectInsights().SwipeCarousel(5).NoteString(out var saveLinkValue, out var slideText)
             .ClickOnTheReadMore();
-        bool result = insightsPage.IsCurrentUrl(saveLinkValue);
-        bool result2 = insightsPage.IsTheTitle(slideText);
-        Assert.That(result,Is.True);
+        bool urlresult = insightsPage.IsCurrentUrl(saveLinkValue);
+        bool titleresult = insightsPage.IsTheTitle(slideText);
+        Assert.Multiple(() =>
+        {
+            Assert.That(urlresult, Is.True);
+            Assert.That(titleresult, Is.True);
+        });
     }
 
     [TearDown]
