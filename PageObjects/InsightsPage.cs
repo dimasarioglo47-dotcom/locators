@@ -90,16 +90,15 @@ public sealed class InsightsPage:BasePage
 
     private string GetTitle()
     {
-        try
-        {
-           return WaitForDisplayedAndEnabled(H1PageTitle).Text.Trim();
-        }
-        catch (WebDriverTimeoutException)
-        {
-            return WaitForDisplayedAndEnabled(TextTitle).Text.Trim();
+      
+           var el =Wait.Until(d=>
+           {
+               return d.FindElements(H1PageTitle).FirstOrDefault(e => e.Displayed) ??
+                      d.FindElements(TextTitle).FirstOrDefault(e => e.Displayed);
 
-        }
-        
+           }           );
+           return el.Text.Trim();
+
     }
     
 
