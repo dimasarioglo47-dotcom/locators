@@ -13,8 +13,10 @@ public sealed class InsightsPage:BasePage
     private static readonly By Slide = By.ClassName("owl-stage-outer");
     private static readonly By SlideText = By.XPath("//div[contains(@class,'owl-item') and contains(@class,'active')]//span");
     private static readonly By ReadMoreText = By.PartialLinkText("Read");
-    private static readonly By Title = By.ClassName("text");
-    public string ActiveSlide => WaitForDisplayedAndEnabled(SlideText).Text;
+    private static readonly By PageTitle = By.ClassName("text");
+    private IWebElement ActiveSlide => WaitForDisplayedAndEnabled(SlideText);
+
+
 
     public InsightsPage(IWebDriver driver) : base(driver)
     {
@@ -24,7 +26,7 @@ public sealed class InsightsPage:BasePage
     {
         for(int j =0;j<counter;j++)
         {
-            var a = ActiveSlide;
+            var a = ActiveSlide.Text;
             IWebElement element = WaitForDisplayedAndEnabled(Slide);
             int move = -(element.Size.Width / 2);
             int step = move / SwipeSteps;
@@ -36,16 +38,16 @@ public sealed class InsightsPage:BasePage
             }
             actions.Release().Perform();;
 
-            Wait.Until(_ => a != ActiveSlide);
+            Wait.Until(_ => a != ActiveSlide.Text);
             
         }
 
         return this;
     }
-    public InsightsPage NoteString(out string saveString)
+    public InsightsPage NoteString(out string saveLinkValue)
     {
-        saveString = WaitForDisplayedAndEnabled(SlideText).Text;
-        Console.WriteLine(saveString);
+       saveLinkValue = WaitForDisplayedAndEnabled(ReadMoreText).GetDomAttribute("href") ?? throw new InvalidOperationException("нету атрибута");
+
         return this;
 
     }
@@ -56,12 +58,11 @@ public sealed class InsightsPage:BasePage
         return this;
     }
 
-    public bool IsMatchesNames(string saveString)
+    public bool IsMatchesNames(string saveLinkValue)
     {
-        string text = WaitForDisplayedAndEnabled(Title).Text;
-        if ( text.Contains(saveString,StringComparison.OrdinalIgnoreCase)) return true;
-        return false;
-
-
+        
+        string pageUrl = Driver.Url;
+     
+        return pageUrl.Equals(saveLinkValue);
     }
 }
