@@ -60,7 +60,7 @@ public class EpamTests
     public void ValidateTitle()
     {
         InsightsPage insightsPage =_indexPage
-            .SelectInsights().SwipeCarousel(5).NoteString(out var saveLinkValue, out var slideText)
+            .SelectInsights().SwipeCarousel().NoteString(out var saveLinkValue, out var slideText)
             .ClickOnTheReadMore();
         bool urlResult = insightsPage.IsCurrentUrl(saveLinkValue);
         bool titleResult = insightsPage.IsTheTitle(slideText);
