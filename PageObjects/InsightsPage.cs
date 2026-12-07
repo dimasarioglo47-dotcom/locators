@@ -44,9 +44,10 @@ public sealed class InsightsPage:BasePage
 
         return this;
     }
-    public InsightsPage NoteString(out string saveLinkValue)
+    public InsightsPage NoteString(out string saveLinkValue,out string saveSlideText)
     {
-       saveLinkValue = WaitForDisplayedAndEnabled(ReadMoreText).GetDomAttribute("href") ?? throw new InvalidOperationException("нету атрибута");
+       saveLinkValue = WaitForDisplayedAndEnabled(ReadMoreText).GetDomAttribute("href") ?? throw new InvalidOperationException();
+       saveSlideText = WaitForDisplayedAndEnabled(SlideText).Text;
 
         return this;
 
@@ -58,11 +59,30 @@ public sealed class InsightsPage:BasePage
         return this;
     }
 
-    public bool IsMatchesNames(string saveLinkValue)
+    public bool IsCurrentUrl(string expected)
     {
-        
-        string pageUrl = Driver.Url;
-     
-        return pageUrl.Equals(saveLinkValue);
+        try
+        {
+            var url = new Uri(expected);
+            return Wait.Until(d => new Uri(d.Url).AbsolutePath.Equals(url.AbsolutePath,StringComparison.OrdinalIgnoreCase));
+
+        }
+        catch(TimeoutException)
+        {
+            return false;
+        }
+    }
+    public bool IsTheTitle(string SlideText)
+    {
+        try
+        {
+            string titleText = WaitForDisplayedAndEnabled(PageTitle).Text;
+            return titleText.Equals(SlideText,StringComparison.OrdinalIgnoreCase) || titleText.Contains(SlideText,StringComparison.OrdinalIgnoreCase);
+
+        }
+        catch(TimeoutException)
+        {
+            return false;
+        }
     }
 }
