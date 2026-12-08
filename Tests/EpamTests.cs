@@ -66,10 +66,18 @@ public class EpamTests
     [TearDown]
     public void TearDown()
     {
-        if (Directory.Exists(_dir))
+        try
         {
-            Directory.Delete(_dir,recursive:true);
+            _driver?.Dispose();
+            
         }
-        _driver?.Dispose();
+        finally
+        {
+            if (Directory.Exists(_dir))
+            {
+                Directory.Delete(_dir, recursive: true);
+            }
+            
+        }
     }
 }
