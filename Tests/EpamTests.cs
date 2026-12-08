@@ -8,23 +8,14 @@ namespace selenium.Tests;
 [TestFixture]
 public class EpamTests
 {
-
-
     private IWebDriver? _driver;
     private IndexPage _indexPage = null!;
-    private string _downloadDir = null!;
-    
     
     [SetUp]
     public void SetUp()
     {
-        _downloadDir = Path.Combine(Path.GetTempPath(), "downloads",Guid.NewGuid().ToString());
-        var option = new ChromeOptions();
-        Directory.CreateDirectory(_downloadDir);
-        option.AddUserProfilePreference("download.default_directory", _downloadDir);
-        option.AddUserProfilePreference("download.prompt_for_download", false);
-        option.AddUserProfilePreference("plugins.always_open_pdf_externally", true);
-        _driver = new ChromeDriver(option);
+       
+        _driver = Factory.Create();
         _indexPage = new IndexPage(_driver);
         _indexPage.Open();
     }
@@ -52,7 +43,7 @@ public class EpamTests
     public void ValidateFile(string filename)
     {
         
-       bool result=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded(filename,_downloadDir);
+       bool result=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded(filename);
        Assert.That(result,Is.True);
     }
     [TestCase(2)]

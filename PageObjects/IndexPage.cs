@@ -59,7 +59,7 @@ public sealed class IndexPage : BasePage
             );
         
     }
-    public bool IsFileDownloaded(string fileName,string downloadDir)=>(WaitDownload(downloadDir).Any(f => Path.GetFileName(f) == fileName));
+    public bool IsFileDownloaded(string fileName)=>(WaitDownload(Factory.DownloadDir).Any(f => Path.GetFileName(f) == fileName));
 
     public InsightsPage SelectInsights()
     {
