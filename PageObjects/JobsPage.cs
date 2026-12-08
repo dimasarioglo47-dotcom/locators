@@ -7,7 +7,7 @@ public sealed class JobsPage : BasePage
     //const
     private const string AriaExpandedAttribute = "aria-expanded";
 
-    private const string ApplyText = "apply";
+
 
     //locators 
     private readonly By _showTheList = By.CssSelector("[data-testid='country-dropdown'] .dropdown__control");
@@ -16,7 +16,7 @@ public sealed class JobsPage : BasePage
     private readonly By _languageInput = By.CssSelector("[data-testid='search-input']");
     private readonly By _submitSearchButton = By.Name("submit_search_box_button");
     private readonly By _lastJobCard = By.XPath("(//a[@data-testid='job-card-link'])[last()]");
-    private readonly By _allButtons = By.TagName("button");
+    private readonly By _ApplyButton = By.CssSelector("button[type='submit']");
 
     public JobsPage(IWebDriver driver) : base(driver: driver)
     {
@@ -64,11 +64,8 @@ public sealed class JobsPage : BasePage
 
     public ApplicationPage ClickApply()
     {
-        var apply = Wait.Until(d => d.FindElements(_allButtons)
-            .FirstOrDefault(b =>
-                b.Text.Contains(ApplyText, StringComparison.OrdinalIgnoreCase) &&
-                b is { Displayed: true, Enabled: true }));
-        apply.Click();
+      WaitAndClick(_ApplyButton);
+      
         return new ApplicationPage(Driver);
     }
 }

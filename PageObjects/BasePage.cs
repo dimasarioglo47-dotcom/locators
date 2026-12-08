@@ -11,7 +11,7 @@ public abstract class BasePage
     private const string BaseUrlKey = "BaseUrl";
     private const string WaitSecondsKey = "Seconds";
     private const int DefaultWaitSeconds = 10;
-    private const int Attempts = 2;
+    private const int Attempts = 3;
     
     //readonly
     private readonly TimeSpan _timeForSleepMicroSeconds = TimeSpan.FromMilliseconds(300);
