@@ -55,11 +55,11 @@ public class EpamTests
        bool result=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded(filename,_downloadDir);
        Assert.That(result,Is.True);
     }
-    [Test] 
-    public void ValidateTitle()
+    [TestCase(2)]
+    public void ValidateTitle(int count)
     {
         InsightsPage insightsPage =_indexPage
-            .SelectInsights().SwipeCarousel(4).NoteString(out var saveLinkValue, out var slideText)
+            .SelectInsights().SwipeCarousel(count).NoteString(out var saveLinkValue, out var slideText)
             .ClickOnTheReadMore();
         bool urlResult = insightsPage.IsCurrentUrl(saveLinkValue);
         bool titleResult = insightsPage.IsTheTitle(slideText);
