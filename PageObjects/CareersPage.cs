@@ -1,4 +1,5 @@
 using OpenQA.Selenium;
+using selenium.PageObjects;
 
 namespace JobSearchAutomation.Tests;
 

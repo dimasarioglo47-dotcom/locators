@@ -2,7 +2,7 @@ using Microsoft.Extensions.Configuration;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 
-namespace JobSearchAutomation.Tests;
+namespace selenium.PageObjects;
 
 public abstract class BasePage
 {

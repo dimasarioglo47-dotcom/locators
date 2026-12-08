@@ -1,11 +1,11 @@
 using OpenQA.Selenium;
 
-namespace JobSearchAutomation.Tests;
+namespace selenium.PageObjects;
 
 public class ApplicationPage : BasePage
 {
     //locators 
-    private By _applicationFormTitle = By.XPath("//h2[contains(text(),'Application')]");
+    private readonly By _applicationFormTitle = By.XPath("//h2[contains(text(),'Application')]");
 
     public ApplicationPage(IWebDriver driver) : base(driver)
     {

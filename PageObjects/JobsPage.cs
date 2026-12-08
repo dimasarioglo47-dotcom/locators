@@ -1,6 +1,6 @@
 using OpenQA.Selenium;
 
-namespace JobSearchAutomation.Tests;
+namespace selenium.PageObjects;
 
 public sealed class JobsPage : BasePage
 {

@@ -1,8 +1,7 @@
-﻿using JobSearchAutomation.Tests;
-using Microsoft.VisualStudio.TestPlatform.ObjectModel;
-using NUnit.Framework;
+﻿using NUnit.Framework;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
+using selenium.PageObjects;
 
 namespace selenium.Tests;
 
@@ -10,8 +9,8 @@ namespace selenium.Tests;
 public class EpamTests
 {
 
-    
-    private IWebDriver _driver = null!;
+
+    private IWebDriver? _driver;
     private IndexPage _indexPage = null!;
     private string _downloadDir = null!;
     
@@ -60,7 +59,7 @@ public class EpamTests
     public void ValidateTitle()
     {
         InsightsPage insightsPage =_indexPage
-            .SelectInsights().SwipeCarousel().NoteString(out var saveLinkValue, out var slideText)
+            .SelectInsights().SwipeCarousel(4).NoteString(out var saveLinkValue, out var slideText)
             .ClickOnTheReadMore();
         bool urlResult = insightsPage.IsCurrentUrl(saveLinkValue);
         bool titleResult = insightsPage.IsTheTitle(slideText);
@@ -74,6 +73,6 @@ public class EpamTests
     [TearDown]
     public void TearDown()
     {
-        _driver.Dispose();
+        _driver?.Dispose();
     }
 }

@@ -1,7 +1,8 @@
+using JobSearchAutomation.Tests;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Interactions;
 
-namespace JobSearchAutomation.Tests;
+namespace selenium.PageObjects;
 
 public sealed class IndexPage : BasePage
 {
