@@ -36,7 +36,8 @@ public abstract class BasePage
         int waitSeconds = int.TryParse(config[WaitSecondsKey], out var result) ? result : DefaultWaitSeconds;
         Wait = new WebDriverWait(driver, TimeSpan.FromSeconds(waitSeconds));
         Wait.IgnoreExceptionTypes(
-            typeof(ElementNotInteractableException));
+            typeof(ElementNotInteractableException),
+            typeof(StaleElementReferenceException));
     }
 
     public void CloseCookieBanner() 
@@ -68,7 +69,6 @@ public abstract class BasePage
             catch (ElementClickInterceptedException)when(counter<Attempts)
             {
                 Thread.Sleep(_timeForSleepMicroSeconds);
-                el = WaitForDisplayedAndEnabled(by);
             }
         }
 
