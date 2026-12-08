@@ -6,7 +6,7 @@ namespace selenium.PageObjects;
 
 public static class Factory
 {
-    public static readonly string DownloadDir = Path.Combine(Path.GetTempPath(), "downloads", Guid.NewGuid().ToString());
+    public static  string DownloadDir { get; } = Path.Combine(Path.GetTempPath(), "downloads", Guid.NewGuid().ToString());
     public static IWebDriver Create()
     {
         var option = new ChromeOptions();

@@ -10,6 +10,7 @@ public class EpamTests
 {
     private IWebDriver? _driver;
     private IndexPage _indexPage = null!;
+    private string _dir = Factory.DownloadDir;
     
     [SetUp]
     public void SetUp()
@@ -43,7 +44,7 @@ public class EpamTests
     public void ValidateFile(string filename)
     {
         
-       bool result=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded(filename);
+       bool result=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded(filename,_dir);
        Assert.That(result,Is.True);
     }
     [TestCase(2)]
