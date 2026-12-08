@@ -50,11 +50,21 @@ public abstract class BasePage
 
     protected void WaitAndClick(By by)
     {
-        var el =WaitForDisplayedAndEnabled(by);
         Wait.Until(_ =>
         {
-            el.Click();
-            return true;
+            try
+            {
+                WaitForDisplayedAndEnabled(by).Click();
+                return true;
+            }
+            catch (StaleElementReferenceException)
+            {
+                return false;
+            }
+            catch (ElementClickInterceptedException)
+            {
+                return false;
+            }
         });
 
     }
