@@ -50,27 +50,12 @@ public abstract class BasePage
 
     protected void WaitAndClick(By by)
     {
-        IWebElement el = WaitForDisplayedAndEnabled(by); 
-        int counter = 0;
-
-       while(true)
-       {
-           counter++;
-            try
-            {
-                el.Click();
-                return;
-            }
-            catch (StaleElementReferenceException) when(counter<Attempts)
-            {
-                el = WaitForDisplayedAndEnabled(by);
-
-            }
-            catch (ElementClickInterceptedException)when(counter<Attempts)
-            {
-                Thread.Sleep(_timeForSleepMicroSeconds);
-            }
-        }
+        var el =WaitForDisplayedAndEnabled(by);
+        Wait.Until(_ =>
+        {
+            el.Click();
+            return true;
+        });
 
     }
 
