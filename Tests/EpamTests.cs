@@ -10,13 +10,14 @@ public class EpamTests
 {
     private IWebDriver? _driver;
     private IndexPage _indexPage = null!;
-    private string _dir = Factory.DownloadDir;
+    private string _dir = null!;
     
     [SetUp]
     public void SetUp()
     {
-       
-        _driver = Factory.Create();
+
+        _driver = ChromeSetUpFactory.Create();
+        _dir = ChromeSetUpFactory.DownloadDir;
         _indexPage = new IndexPage(_driver);
         _indexPage.Open();
     }
@@ -65,6 +66,10 @@ public class EpamTests
     [TearDown]
     public void TearDown()
     {
+        if (Directory.Exists(_dir))
+        {
+            Directory.Delete(_dir,recursive:true);
+        }
         _driver?.Dispose();
     }
 }
