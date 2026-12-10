@@ -1,6 +1,7 @@
 using JobSearchAutomation.Tests;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Interactions;
+using selenium.Core.WebDriver;
 
 namespace selenium.PageObjects;
 
@@ -13,19 +14,20 @@ public sealed class IndexPage : BasePage
     private static readonly By LinkTextInsights = By.LinkText("Insights");
     //const 
     private const string PartialDownloadExtension = ".crdownload";
- 
 
+    private BrowserType BrowserType { get; set; }
 
-    public IndexPage(IWebDriver driver) : base(driver)
+    public IndexPage(BrowserType  browserType) : base(browserType)
     {
+        BrowserType = browserType;
     }
 
-    public void Open() => Driver.Navigate().GoToUrl(BaseUrl);
+   
 
     public CareersPage NavigateToCareers()
     {
         WaitAndClick(LinkTextCareers);
-        return new CareersPage(Driver);
+        return new CareersPage(BrowserType);
     }
 
     public IndexPage MoveToFooter()
@@ -36,7 +38,7 @@ public sealed class IndexPage : BasePage
         while (currentY != previousY)
         {
             previousY = currentY;
-            new Actions(Driver).ScrollToElement(footer).Perform();
+            new Actions(_driver).ScrollToElement(footer).Perform();
             currentY = footer.Location.Y;
         }
 
@@ -61,12 +63,13 @@ public sealed class IndexPage : BasePage
     }
     public bool IsFileDownloaded(string fileName,string dir)
     {
+        Console.WriteLine(dir);
         return (WaitDownload(dir).Any(f => Path.GetFileName(f).Equals(fileName, StringComparison.OrdinalIgnoreCase)));
     }
 
     public InsightsPage SelectInsights()
     {
      WaitAndClick(LinkTextInsights);
-     return new InsightsPage(Driver);
+     return new InsightsPage(BrowserType);
     }
 }

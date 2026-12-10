@@ -1,4 +1,5 @@
 using OpenQA.Selenium;
+using selenium.Core.WebDriver;
 
 namespace selenium.PageObjects;
 
@@ -18,7 +19,7 @@ public sealed class JobsPage : BasePage
     private readonly By _lastJobCard = By.XPath("(//a[@data-testid='job-card-link'])[last()]");
     private readonly By _ApplyButton = By.CssSelector("button[type='submit']");
 
-    public JobsPage(IWebDriver driver) : base(driver: driver)
+    public JobsPage(BrowserType browserType) : base(browserType)
     {
     }
 
@@ -66,6 +67,6 @@ public sealed class JobsPage : BasePage
     {
       WaitAndClick(_ApplyButton);
       
-        return new ApplicationPage(Driver);
+        return new ApplicationPage(BrowserType);
     }
 }

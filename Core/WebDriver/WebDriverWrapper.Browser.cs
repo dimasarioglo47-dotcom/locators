@@ -1,0 +1,41 @@
+using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
+
+namespace selenium.Core.WebDriver;
+
+public partial class WebDriverWrapper
+{
+    protected readonly IWebDriver _driver;
+    public WebDriverWait WebDriverWait { get;  }
+    
+    public   WebDriverWrapper(BrowserType browserType)
+    {
+        _driver = WebDriverFactory.CreateWebDriver(browserType);
+        WebDriverWait = new WebDriverWait(_driver,TimeSpan.FromSeconds(20));
+        WebDriverWait.IgnoreExceptionTypes(
+            typeof(ElementNotInteractableException),
+            typeof(StaleElementReferenceException));
+    }
+
+ 
+
+    public void StartBrowser() =>_driver.Manage().Window.Maximize();
+
+        
+    
+  
+
+    public void Close()
+    {
+        _driver.Quit();
+        _driver.Dispose();
+    }
+
+    public void NavigateTo(string Url)
+    {
+        _driver.Navigate().GoToUrl(Url);
+    }
+
+    public string GetTitle()=>_driver.Title;
+    
+}

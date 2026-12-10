@@ -1,6 +1,8 @@
 ﻿using NUnit.Framework;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
+using selenium.Core;
+using selenium.Core.WebDriver;
 using selenium.PageObjects;
 
 namespace selenium.Tests;
@@ -15,9 +17,9 @@ public class EpamTests
     [SetUp]
     public void SetUp()
     {
-
-        _driver = ChromeSetUpFactory.Create();
-        _dir = ChromeSetUpFactory.DownloadDir;
+        
+        _driver = WebDriverFactory.CreateWebDriver(BrowserType.Edge);
+        _dir = WebDriverFactory.DownloadDir;
         _indexPage = new IndexPage(_driver);
         _indexPage.Open();
     }
@@ -52,7 +54,7 @@ public class EpamTests
     public void ValidateTitle(int count)
     {
         InsightsPage insightsPage =_indexPage
-            .SelectInsights().SwipeCarousel(count).NoteString(out var saveLinkValue, out var slideText)
+            .SelectInsights().SwipeCarousel(count).SaveSlideData(out var saveLinkValue, out var slideText)
             .ClickOnTheReadMore();
         bool urlResult = insightsPage.IsCurrentUrl(saveLinkValue);
         bool titleResult = insightsPage.IsTheTitle(slideText);

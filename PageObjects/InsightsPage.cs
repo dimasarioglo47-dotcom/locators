@@ -1,5 +1,6 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Interactions;
+using selenium.Core.WebDriver;
 
 namespace selenium.PageObjects;
 
@@ -16,7 +17,7 @@ public sealed class InsightsPage:BasePage
     private static readonly By TextTitle = By.CssSelector(".single-section-full-width__content-container .text");
     private IWebElement ActiveSlide => WaitForDisplayedAndEnabled(SlideText);
 
-    public InsightsPage(IWebDriver driver) : base(driver)
+    public InsightsPage(BrowserType browserType) : base(browserType)
     {
     }
     
@@ -38,7 +39,7 @@ public sealed class InsightsPage:BasePage
         IWebElement stage = WaitForDisplayedAndEnabled(Slide);
         int move = -(stage.Size.Width / 2);
         int step = move / SwipeSteps;
-        var actions = new Actions(Driver).ClickAndHold(stage);
+        var actions = new Actions(_driver).ClickAndHold(stage);
         for (int i = 0; i < SwipeSteps; i++)
         {
             actions.MoveByOffset(step, 0);
@@ -46,7 +47,7 @@ public sealed class InsightsPage:BasePage
         }
         actions.Release().Perform();
     }
-    public InsightsPage NoteString(out string saveLinkValue,out string saveSlideText)
+    public InsightsPage SaveSlideData(out string saveLinkValue,out string saveSlideText)
     {
        saveLinkValue = WaitForDisplayedAndEnabled(ReadMoreText).GetDomAttribute("href") ?? throw new InvalidOperationException();
        saveSlideText = WaitForDisplayedAndEnabled(SlideText).Text;
