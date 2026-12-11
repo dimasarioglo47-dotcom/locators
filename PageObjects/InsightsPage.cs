@@ -1,3 +1,4 @@
+using NLog.LayoutRenderers.Wrappers;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Interactions;
 using selenium.Core.WebDriver;
@@ -6,8 +7,7 @@ namespace selenium.PageObjects;
 
 public sealed class InsightsPage:BasePage
 {
-    //const
-    private const int SwipeSteps = 5;
+   
     
     //locators
     private static readonly By Slide = By.ClassName("owl-stage-outer");
@@ -15,9 +15,9 @@ public sealed class InsightsPage:BasePage
     private static readonly By ReadMoreText = By.CssSelector("div.owl-item.active a");
     private static readonly By H1PageTitle = By.XPath("//h1//span/span");
     private static readonly By TextTitle = By.CssSelector(".single-section-full-width__content-container .text");
-    private IWebElement ActiveSlide => WaitForDisplayedAndEnabled(SlideText);
+    private IWebElement ActiveSlide => WebDriverWrapper.WaitForElementToBePresent(SlideText);
 
-    public InsightsPage(BrowserType browserType) : base(browserType)
+    public InsightsPage(WebDriverWrapper webDriverWrapper) : base(webDriverWrapper)
     {
     }
     
@@ -27,30 +27,17 @@ public sealed class InsightsPage:BasePage
         for(int j =0;j<swipesCount;j++)
         {
             var before = ActiveSlide.Text;
-            SwipeOnce();
-            Wait.Until(_ => before != ActiveSlide.Text);
+            WebDriverWrapper.LeftSwipeOnce(Slide,5);
+            WebDriverWrapper.WaitForValueToChange<string>(()=>ActiveSlide.Text,before);
         }
 
         return this;
-    }
-
-    private void SwipeOnce()
-    {
-        IWebElement stage = WaitForDisplayedAndEnabled(Slide);
-        int move = -(stage.Size.Width / 2);
-        int step = move / SwipeSteps;
-        var actions = new Actions(_driver).ClickAndHold(stage);
-        for (int i = 0; i < SwipeSteps; i++)
-        {
-            actions.MoveByOffset(step, 0);
-
         }
-        actions.Release().Perform();
-    }
+
     public InsightsPage SaveSlideData(out string saveLinkValue,out string saveSlideText)
     {
-       saveLinkValue = WaitForDisplayedAndEnabled(ReadMoreText).GetDomAttribute("href") ?? throw new InvalidOperationException();
-       saveSlideText = WaitForDisplayedAndEnabled(SlideText).Text;
+       saveLinkValue = WebDriverWrapper.WaitForElementToBePresent(ReadMoreText).GetDomAttribute("href") ?? throw new InvalidOperationException();
+       saveSlideText = WebDriverWrapper.WaitForElementToBePresent(SlideText).Text;
 
         return this;
 
@@ -58,7 +45,7 @@ public sealed class InsightsPage:BasePage
 
     public InsightsPage ClickOnTheReadMore()
     {
-        WaitAndClick(ReadMoreText);
+        WebDriverWrapper.Click(ReadMoreText);
         return this;
     }
 
@@ -67,7 +54,8 @@ public sealed class InsightsPage:BasePage
         try
         {
             var url = new Uri(expected);
-            return Wait.Until(d => new Uri(d.Url).AbsolutePath.Equals(url.AbsolutePath,StringComparison.OrdinalIgnoreCase));
+            var result = WebDriverWrapper.GetUrl().Equals(url.AbsolutePath,StringComparison.OrdinalIgnoreCase);
+            return result;
 
         }
         catch(WebDriverTimeoutException)
@@ -79,7 +67,7 @@ public sealed class InsightsPage:BasePage
     {
         try
         {
-            string titleText = GetTitle();
+            string titleText = GetTitleH1();
             return titleText.Contains(saveSlideText,StringComparison.OrdinalIgnoreCase);
 
         }
@@ -89,18 +77,8 @@ public sealed class InsightsPage:BasePage
         }
     }
 
-    private string GetTitle()
-    {
-      
-           var el =Wait.Until(d=>
-           {
-               return d.FindElements(H1PageTitle).FirstOrDefault(e => e.Displayed) ??
-                      d.FindElements(TextTitle).FirstOrDefault(e => e.Displayed);
-
-           }           );
-           return el.Text.Trim();
-
-    }
+   
+    private string GetTitleH1()=> WebDriverWrapper.WaitForElementToBePresent(H1PageTitle).Text;
     
 
 

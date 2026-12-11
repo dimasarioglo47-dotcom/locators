@@ -7,6 +7,7 @@ namespace selenium.Core.WebDriver;
 public partial class WebDriverWrapper
 {
     private const int MaxAttempt = 5;
+    private const string PartialDownloadExtension = ".crdownload";
     public IWebElement WaitForElementToBePresent(By by)
     {
         IWebElement displayedElement = WebDriverWait
@@ -42,6 +43,7 @@ public partial class WebDriverWrapper
                 lastError = ex;
             }
         }
+        throw new WebDriverException($"Can't click {MaxAttempt}",lastError);
     }
 
     public void Click(By by) => Click(WaitForElementToBePresent, by);
@@ -77,6 +79,35 @@ public partial class WebDriverWrapper
     }
 
     public void ScrollToElement(By by) => ScrollToElement(WaitForElementToBePresent, by);
+    public string WaitDownload(string filename)
+    {
+       var filepath = Path.Combine(Config.DowloadDir,filename);
+       
+        return WebDriverWait.Until(_ =>
+        { 
+        return File.Exists(filepath) && !File.Exists(filepath + PartialDownloadExtension) ? filepath : null;}
+        
+            );
+        
+    }
+     public void LeftSwipeOnce(By by,int SwipeSteps)
+    {
+        IWebElement element = WaitForElementToBePresent(by);
+        int move = -(element.Size.Width / 2);
+        int step = move / SwipeSteps;
+        var actions = new Actions(_driver).ClickAndHold(element);
+        for (int i = 0; i < SwipeSteps; i++)
+        {
+            actions.MoveByOffset(step, 0);
+
+        }
+        actions.Release().Perform();
+
+    }
+    public void WaitForValueToChange<T>(Func<T> getValue, T oldValue)
+{
+    WebDriverWait.Until(_ => !EqualityComparer<T>.Default.Equals(getValue(), oldValue));
+}
 
 
 }

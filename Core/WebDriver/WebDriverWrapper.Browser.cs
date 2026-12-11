@@ -37,5 +37,9 @@ public partial class WebDriverWrapper
     }
 
     public string GetTitle()=>_driver.Title;
+    public string GetUrl()
+    {
+        return new Uri(_driver.Url).AbsolutePath;
+    }
     
 }

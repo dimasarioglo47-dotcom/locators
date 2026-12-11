@@ -13,7 +13,7 @@ public sealed class IndexPage : BasePage
     private static readonly By LinkTextCodeOfEthicalConduct = By.XPath("//a[contains(.,'Code of Ethical Conduct (PDF)')]");
     private static readonly By LinkTextInsights = By.LinkText("Insights");
     //const 
-    private const string PartialDownloadExtension = ".crdownload";
+    
 
 
 
@@ -34,9 +34,7 @@ public sealed class IndexPage : BasePage
     { 
         WebDriverWrapper.ScrollToElement(Footer);
         
-       
-
-        return this;
+       return this;
     }
 
     public IndexPage ClickToLinkTextCodeOfEthicalConduct()
@@ -45,25 +43,20 @@ public sealed class IndexPage : BasePage
         return this;
     }
 
-    private string[] WaitDownload(string download)
+
+    public bool IsFileDownloaded(string fileName)
     {
-       
-        return Wait.Until(_ =>
-        {  var files = Directory.GetFiles(download);
-            return files.Length >= 1 && !files.Any(f => f.EndsWith(PartialDownloadExtension)) ? files :null ;
-        }
-            );
-        
-    }
-    public bool IsFileDownloaded(string fileName,string dir)
-    {
-        Console.WriteLine(dir);
-        return (WaitDownload(dir).Any(f => Path.GetFileName(f).Equals(fileName, StringComparison.OrdinalIgnoreCase)));
-    }
+
+      WebDriverWrapper.WaitDownload(fileName);
+      return true;
+      
+      }
+   
 
     public InsightsPage SelectInsights()
     {
-     WaitAndClick(LinkTextInsights);
-     return new InsightsPage(BrowserType);
+        WebDriverWrapper.Click(LinkTextInsights);
+  
+     return new InsightsPage(WebDriverWrapper);
     }
 }
