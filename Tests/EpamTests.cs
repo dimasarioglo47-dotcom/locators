@@ -19,6 +19,7 @@ public class EpamTests
     Directory.CreateDirectory(Config.DowloadDir);
     WebDriverWrapper = new WebDriverWrapper(BrowserType.Edge);
     WebDriverWrapper.StartBrowser();
+    WebDriverWrapper.NavigateTo(Config.BaseUrl);
     
         
         

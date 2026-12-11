@@ -31,8 +31,8 @@ public class Config
         BrowserType = Enum.Parse<BrowserType>(config[BrowserKey] ?? throw new InvalidOperationException("BrowserType is not set"));
         WaitSeconds = int.Parse(config[WaitSecondsKey] ??  throw new InvalidOperationException("WaitSeconds is not set"));
         TestDataPath = config[TestDataPathKey] ?? throw new InvalidOperationException("TestDataPath is not set");
-        DowloadDir = new Uri(config[DownloaDirKey] ?? throw new InvalidOperationException("DowloadDir is not set")).AbsolutePath;
-    }
+        DowloadDir = Path.Combine(Directory.GetCurrentDirectory(),(config[DownloaDirKey] ?? throw new InvalidOperationException("DowloadDir is not set"))
+   ); }
 
    
 }
