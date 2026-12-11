@@ -9,8 +9,7 @@ namespace selenium.Core.WebDriver;
 
 public static class WebDriverFactory
 {
-    public static string DownloadDir { get; } =
-        Path.Combine(Path.GetTempPath(), "downloads", Guid.NewGuid().ToString());
+   
 
     public static IWebDriver CreateWebDriver(BrowserType browserType)
     {
@@ -20,8 +19,8 @@ public static class WebDriverFactory
             {
                 var options = new ChromeOptions();
 
-                Directory.CreateDirectory(DownloadDir);
-                options.AddUserProfilePreference("download.default_directory", DownloadDir);
+                Directory.CreateDirectory(Config.DowloadDir);
+                options.AddUserProfilePreference("download.default_directory", Config.DowloadDir);
                 options.AddUserProfilePreference("download.prompt_for_download", false);
                 options.AddUserProfilePreference("plugins.always_open_pdf_externally", true);
                 return new ChromeDriver(options);
@@ -30,7 +29,7 @@ public static class WebDriverFactory
             {
                 var options = new FirefoxOptions();
                 options.SetPreference("browser.download.folderList", 2);
-                options.SetPreference("browser.download.dir", DownloadDir);
+                options.SetPreference("browser.download.dir", Config.DowloadDir);
                 options.SetPreference("browser.download.useDownloadDir", true);
                 options.SetPreference("browser.helperApps.neverAsk.saveToDisk", "application/pdf");
                 options.SetPreference("pdfjs.disabled", true);
@@ -39,7 +38,7 @@ public static class WebDriverFactory
             case BrowserType.Edge:
             {
                 var options = new EdgeOptions();
-                options.AddUserProfilePreference("download.default_directory", DownloadDir);
+                options.AddUserProfilePreference("download.default_directory", Config.DowloadDir);
                 options.AddUserProfilePreference("download.prompt_for_download", false);
                 options.AddUserProfilePreference("plugins.always_open_pdf_externally", true);
                 return new EdgeDriver(options);

@@ -10,24 +10,25 @@ namespace selenium.Tests;
 [TestFixture]
 public class EpamTests
 {
-    private IWebDriver? _driver;
+    private WebDriverWrapper WebDriverWrapper {get;set;}
     private IndexPage _indexPage = null!;
-    private string _dir = null!;
-    
+   
     [SetUp]
     public void SetUp()
     {
+    Directory.CreateDirectory(Config.DowloadDir);
+    WebDriverWrapper = new WebDriverWrapper(BrowserType.Edge);
+    WebDriverWrapper.StartBrowser();
+    
         
-        _driver = WebDriverFactory.CreateWebDriver(BrowserType.Edge);
-        _dir = WebDriverFactory.DownloadDir;
-        _indexPage = new IndexPage(_driver);
-        _indexPage.Open();
+        
     }
 
      [TestCase("C#", "All Locations")]
      [TestCase("Python", "Ukraine")]
     public void RemoteJobSearch_ByCountryAndLanguage_LeadsToApplyForm(string programLanguage, string country)
      {
+        _indexPage = new IndexPage(WebDriverWrapper);
         _indexPage.CloseCookieBanner();
         JobsPage jobsPage = _indexPage
             .NavigateToCareers()
@@ -47,7 +48,7 @@ public class EpamTests
     public void ValidateFile(string filename)
     {
         
-       bool result=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded(filename,_dir);
+       bool result=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded(filename);
        Assert.That(result,Is.True);
     }
     [TestCase(2)]
@@ -68,18 +69,6 @@ public class EpamTests
     [TearDown]
     public void TearDown()
     {
-        try
-        {
-            _driver?.Dispose();
-            
-        }
-        finally
-        {
-            if (Directory.Exists(_dir))
-            {
-                Directory.Delete(_dir, recursive: true);
-            }
-            
-        }
+        WebDriverWrapper.Close();
     }
 }

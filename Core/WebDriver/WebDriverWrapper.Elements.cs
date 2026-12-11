@@ -48,13 +48,14 @@ public partial class WebDriverWrapper
 
     public void Click(By by) => Click(WaitForElementToBePresent, by);
 
-    public void EnterText(By by,string text)
+    public void EnterText(Func<By,IWebElement> WaitForElement, By by,string text)
     {
-        var el = WaitForElementToBePresent(by);
+        var el = WaitForElement(by);
         el.Clear();
         el.SendKeys(text);
 
     }
+    public void EnterText(By by,string text)=> EnterText(WaitForElementToBePresent,by,text);
 
     public IWebElement FindByChild(Func<By,IWebElement> waitForElement,By by,string childName)
     {

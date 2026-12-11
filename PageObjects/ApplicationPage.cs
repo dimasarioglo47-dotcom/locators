@@ -15,11 +15,11 @@ public sealed class ApplicationPage : BasePage
         
     }
 
-    public bool IsApplicationFormDisplayed(By by)
+    public bool IsApplicationFormDisplayed()
     {
         try
         {
-            return WebDriverWrapper.WaitForElementToBePresent(by).Displayed;
+            return WebDriverWrapper.WaitForElementToBePresent(_applicationFormTitle).Displayed;
         }
         catch (WebDriverTimeoutException)
         { 

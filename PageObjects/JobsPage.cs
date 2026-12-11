@@ -18,55 +18,50 @@ public sealed class JobsPage : BasePage
     private readonly By _submitSearchButton = By.Name("submit_search_box_button");
     private readonly By _lastJobCard = By.XPath("(//a[@data-testid='job-card-link'])[last()]");
     private readonly By _ApplyButton = By.CssSelector("button[type='submit']");
+    private WebDriverWrapper WebDriverWrapper {get;set;}
 
     public JobsPage(WebDriverWrapper webDriverWrapper) : base(webDriverWrapper)
     {
-    }
+        WebDriverWrapper = webDriverWrapper;
+        }
+    
 
     public JobsPage SelectCountry(string country)
     {
-        WaitAndClick(_showTheList);
-        var input = Wait.Until(webDriver =>
-            {
-                var el = webDriver.FindElement(_countryInput);
-                return el.GetDomAttribute(AriaExpandedAttribute) == "true" ? el : null;
-            }
-        );
-        input.Clear();
-        input.SendKeys(country);
-        input.SendKeys(Keys.Enter);
+       WebDriverWrapper.Click(_showTheList);
+         WebDriverWrapper.EnterText(_countryInput,country);
+        WebDriverWrapper.EnterText(_showTheList,Keys.Enter);
         return this;
     }
 
     public JobsPage ClickRemoteCheckbox()
     {
-        WaitAndClick(_remoteCheckbox);
+        WebDriverWrapper.Click(_remoteCheckbox);
         return this;
     }
 
     public JobsPage InputProgramLanguage(string programLanguage)
     {
-        Wait.Until(webDriver => webDriver.FindElement(_languageInput))
-            .SendKeys(programLanguage);
-        return this;
+         WebDriverWrapper.EnterText(_languageInput,programLanguage);
+          return this;
     }
 
     public JobsPage ClickSubmit()
     {
-        WaitAndClick(_submitSearchButton);
+        WebDriverWrapper.Click(_submitSearchButton);
         return this;
     }
 
     public JobsPage SelectLastJob()
     {
-        WaitAndClick(_lastJobCard);
+        WebDriverWrapper.Click(_lastJobCard);
         return this;
     }
 
     public ApplicationPage ClickApply()
     {
-      WaitAndClick(_ApplyButton);
+      WebDriverWrapper.Click(_ApplyButton);
       
-        return new ApplicationPage(BrowserType);
+        return new ApplicationPage(WebDriverWrapper);
     }
 }

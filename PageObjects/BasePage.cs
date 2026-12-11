@@ -22,13 +22,14 @@ public abstract class BasePage
      
     }
 
-    public void CloseCookieBanner(Func<By,IWebElement> WaitForElement,By by) 
+    public void CloseCookieBanner(Func<By,IWebElement> WaitForElement) 
     {
         
-        WebDriverWrapper.Click(by);
-        WebDriverWrapper.WaitForElementToDisappear(by);
+        WebDriverWrapper.Click(_acceptCookiesButton);
+        WebDriverWrapper.WaitForElementToDisappear(_cookiesBanner);
         
     }
+    public void CloseCookieBanner()=> CloseCookieBanner(WebDriverWrapper.WaitForElementToBePresent);
     }
 
   
