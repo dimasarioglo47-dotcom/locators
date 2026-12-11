@@ -12,7 +12,7 @@ public sealed class JobsPage : BasePage
 
     //locators 
     private readonly By _showTheList = By.CssSelector("[data-testid='country-dropdown'] .dropdown__control");
-    private readonly By _countryInput = By.CssSelector("input[aria-label='Choose your country']:not([disabled])");
+    private readonly By _countryInput = By.CssSelector("input[aria-label='Choose your country']");
     private readonly By _remoteCheckbox = By.XPath("//label[contains(.,'Remote')]");
     private readonly By _languageInput = By.CssSelector("[data-testid='search-input']");
     private readonly By _submitSearchButton = By.Name("submit_search_box_button");
@@ -30,7 +30,7 @@ public sealed class JobsPage : BasePage
     {
        WebDriverWrapper.Click(_showTheList);
          WebDriverWrapper.EnterText(_countryInput,country);
-        WebDriverWrapper.EnterText(_showTheList,Keys.Enter);
+        WebDriverWrapper.EnterText(_countryInput,Keys.Enter);
         return this;
     }
 
