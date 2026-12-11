@@ -25,7 +25,7 @@ public abstract class BasePage
     public void CloseCookieBanner(Func<By,IWebElement> WaitForElement,By by) 
     {
         
-        WebDriverWrapper.Click(WaitForElement,by);
+        WebDriverWrapper.Click(by);
         WebDriverWrapper.WaitForElementToDisappear(by);
         
     }

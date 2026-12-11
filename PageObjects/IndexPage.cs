@@ -15,39 +15,33 @@ public sealed class IndexPage : BasePage
     //const 
     private const string PartialDownloadExtension = ".crdownload";
 
-    private BrowserType BrowserType { get; set; }
 
-    public IndexPage(BrowserType  browserType) : base(browserType)
+
+    public IndexPage(WebDriverWrapper webDriverWrapper) : base(webDriverWrapper)
     {
-        BrowserType = browserType;
+       
     }
 
    
 
     public CareersPage NavigateToCareers()
     {
-        WaitAndClick(LinkTextCareers);
-        return new CareersPage(BrowserType);
+        WebDriverWrapper.Click(LinkTextCareers);
+        return new CareersPage(WebDriverWrapper);
     }
 
     public IndexPage MoveToFooter()
-    {
-        IWebElement footer = WaitForDisplayedAndEnabled(Footer);
-        int currentY = 0;
-        int previousY = -1;
-        while (currentY != previousY)
-        {
-            previousY = currentY;
-            new Actions(_driver).ScrollToElement(footer).Perform();
-            currentY = footer.Location.Y;
-        }
+    { 
+        WebDriverWrapper.ScrollToElement(Footer);
+        
+       
 
         return this;
     }
 
     public IndexPage ClickToLinkTextCodeOfEthicalConduct()
     {
-        WaitAndClick(LinkTextCodeOfEthicalConduct);
+        WebDriverWrapper.Click(LinkTextCodeOfEthicalConduct);
         return this;
     }
 

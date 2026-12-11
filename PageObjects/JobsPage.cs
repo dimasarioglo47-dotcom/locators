@@ -19,7 +19,7 @@ public sealed class JobsPage : BasePage
     private readonly By _lastJobCard = By.XPath("(//a[@data-testid='job-card-link'])[last()]");
     private readonly By _ApplyButton = By.CssSelector("button[type='submit']");
 
-    public JobsPage(BrowserType browserType) : base(browserType)
+    public JobsPage(WebDriverWrapper webDriverWrapper) : base(webDriverWrapper)
     {
     }
 

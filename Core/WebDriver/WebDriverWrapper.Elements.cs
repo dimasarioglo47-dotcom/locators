@@ -1,4 +1,6 @@
 using OpenQA.Selenium;
+using OpenQA.Selenium.Interactions;
+using selenium.PageObjects;
 
 namespace selenium.Core.WebDriver;
 
@@ -42,6 +44,8 @@ public partial class WebDriverWrapper
         }
     }
 
+    public void Click(By by) => Click(WaitForElementToBePresent, by);
+
     public void EnterText(By by,string text)
     {
         var el = WaitForElementToBePresent(by);
@@ -57,6 +61,22 @@ public partial class WebDriverWrapper
         return elementParent.FindElement(By.Name(childName));
 
     }
-    
-  
+
+    public void ScrollToElement(Func<By, IWebElement> waitForElement,By by)
+    {
+        IWebElement element = waitForElement(by);
+        int currentY = 0;
+        int previousY = -1;
+        while (currentY != previousY)
+        {
+            previousY = currentY;
+            new Actions(_driver).ScrollToElement(element).Perform();
+            currentY = element.Location.Y;
+        }
+
+    }
+
+    public void ScrollToElement(By by) => ScrollToElement(WaitForElementToBePresent, by);
+
+
 }

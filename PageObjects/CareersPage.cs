@@ -9,14 +9,14 @@ public sealed class CareersPage : BasePage
     //locators
     private static readonly By ButtonStartYourSearch = By.PartialLinkText("START YOUR SEARCH");
 
-    public CareersPage(BrowserType  browserType) : base(browserType)
+    public CareersPage(WebDriverWrapper webDriverWrapper) : base(webDriverWrapper)
     {
         
     }
 
-    public JobsPage NavigateToJobs()
+    public JobsPage NavigateToJobs(By by)
     {
-        WaitAndClick(ButtonStartYourSearch);
-        return new JobsPage(BrowserType);
+        WebDriverWrapper.Click(ButtonStartYourSearch);
+        return new JobsPage(WebDriverWrapper);
     }
 }

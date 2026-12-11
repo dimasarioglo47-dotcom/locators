@@ -18,4 +18,8 @@
     <PackageReference Include="Selenium.WebDriver" Version="4.53.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Validation\" />
+  </ItemGroup>
+
 </Project>

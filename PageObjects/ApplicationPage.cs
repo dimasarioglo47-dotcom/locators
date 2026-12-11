@@ -4,7 +4,7 @@ using selenium.Core.WebDriver;
 
 namespace selenium.PageObjects;
 
-public class ApplicationPage : BasePage
+public sealed class ApplicationPage : BasePage
 {
   
     //locators 
@@ -15,12 +15,11 @@ public class ApplicationPage : BasePage
         
     }
 
-    public bool IsApplicationFormDisplayed()
+    public bool IsApplicationFormDisplayed(By by)
     {
         try
         {
-            WaitForE
-            return Wait.Until(d => d.FindElement(_applicationFormTitle)).Displayed;
+            return WebDriverWrapper.WaitForElementToBePresent(by).Displayed;
         }
         catch (WebDriverTimeoutException)
         { 
