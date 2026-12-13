@@ -20,6 +20,7 @@ public class EpamTests
     WebDriverWrapper = new WebDriverWrapper(BrowserType.Edge);
     WebDriverWrapper.StartBrowser();
     WebDriverWrapper.NavigateTo(Config.BaseUrl);
+    _indexPage = new IndexPage(WebDriverWrapper);
     
         
         
@@ -29,7 +30,7 @@ public class EpamTests
      [TestCase("Python", "Ukraine")]
     public void RemoteJobSearch_ByCountryAndLanguage_LeadsToApplyForm(string programLanguage, string country)
      {
-        _indexPage = new IndexPage(WebDriverWrapper);
+       
         _indexPage.CloseCookieBanner();
         JobsPage jobsPage = _indexPage
             .NavigateToCareers()

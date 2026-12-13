@@ -84,11 +84,7 @@ public partial class WebDriverWrapper
     {
        var filepath = Path.Combine(Config.DowloadDir,filename);
        
-        return WebDriverWait.Until(_ =>
-        { 
-        return File.Exists(filepath) && !File.Exists(filepath + PartialDownloadExtension) ? filepath : null;}
-        
-            );
+        return WebDriverWait.Until(_ => File.Exists(filepath) && !File.Exists(filepath + PartialDownloadExtension) ? filepath : null);
         
     }
      public void LeftSwipeOnce(By by,int SwipeSteps)

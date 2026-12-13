@@ -46,9 +46,16 @@ public sealed class IndexPage : BasePage
 
     public bool IsFileDownloaded(string fileName)
     {
-
-      WebDriverWrapper.WaitDownload(fileName);
-      return true;
+        
+        try
+        {
+            WebDriverWrapper.WaitDownload(fileName);
+            return true;
+        }
+        catch (WebDriverTimeoutException)
+        {
+            return false;
+        }
       
       }
    
