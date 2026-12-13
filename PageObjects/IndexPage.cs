@@ -57,13 +57,13 @@ public sealed class IndexPage : BasePage
             return false;
         }
       
-      }
+    }
    
 
     public InsightsPage SelectInsights()
     {
         WebDriverWrapper.Click(LinkTextInsights);
   
-     return new InsightsPage(WebDriverWrapper);
+        return new InsightsPage(WebDriverWrapper);
     }
 }

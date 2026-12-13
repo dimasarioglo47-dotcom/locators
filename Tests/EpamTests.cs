@@ -3,6 +3,7 @@ using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using selenium.Core;
 using selenium.Core.WebDriver;
+using selenium.Data;
 using selenium.PageObjects;
 
 namespace selenium.Tests;
@@ -12,7 +13,9 @@ public class EpamTests
 {
     private WebDriverWrapper WebDriverWrapper {get;set;}
     private IndexPage _indexPage = null!;
-   
+
+    private static IEnumerable<TestCaseData>? JobSearchData() =>
+        TestData.Load()?.JobSearch.Select(x => new TestCaseData(x.ProgramLanguage, x.Country));
     [SetUp]
     public void SetUp()
     {
@@ -26,8 +29,7 @@ public class EpamTests
         
     }
 
-     [TestCase("C#", "All Locations")]
-     [TestCase("Python", "Ukraine")]
+     [TestCaseSource(nameof(JobSearchData))]
     public void RemoteJobSearch_ByCountryAndLanguage_LeadsToApplyForm(string programLanguage, string country)
      {
        
