@@ -41,5 +41,18 @@ public partial class WebDriverWrapper
     {
         return new Uri(_driver.Url).AbsolutePath;
     }
+
+    public void ScreenShoot()
+    {
+        var dir = Path.Combine(Directory.GetCurrentDirectory(), "screenshoot");
+        Directory.CreateDirectory(dir);
+        var path = Path.Combine(dir,$"sreenshoot_{Guid.NewGuid().ToString()}.png");
+        if (_driver is ITakesScreenshot takesScreenshot)
+        {
+            var screenshot =takesScreenshot.GetScreenshot();
+            screenshot.SaveAsFile(path);
+
+        }
+    }
     
 }

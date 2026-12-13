@@ -73,6 +73,7 @@ public class EpamTests
     [TearDown]
     public void TearDown()
     {
+        WebDriverWrapper.ScreenShoot();
         WebDriverWrapper.Close();
     }
 }
