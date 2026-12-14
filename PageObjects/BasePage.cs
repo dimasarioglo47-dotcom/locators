@@ -1,4 +1,5 @@
 using OpenQA.Selenium;
+using selenium.Core;
 using selenium.Core.WebDriver;
 
 namespace selenium.PageObjects;
@@ -7,6 +8,7 @@ public abstract class BasePage
 {
     
     protected WebDriverWrapper WebDriverWrapper { get; }
+    protected Logger Logger { get; }
   
 
 //locators
@@ -18,8 +20,9 @@ public abstract class BasePage
     protected BasePage(WebDriverWrapper webDriverWrapper)
 
     {
+        
         WebDriverWrapper = webDriverWrapper;
-     
+        Logger = new Logger(GetType().Name);
     }
 
     public void CloseCookieBanner(Func<By,IWebElement> WaitForElement) 
@@ -27,9 +30,13 @@ public abstract class BasePage
         
         WebDriverWrapper.Click(_acceptCookiesButton);
         WebDriverWrapper.WaitForElementToDisappear(_cookiesBanner);
+        Logger.Info("Invoke method CloseCookieBanner");
         
     }
-    public void CloseCookieBanner()=> CloseCookieBanner(WebDriverWrapper.WaitForElementToBePresent);
+    public void CloseCookieBanner()
+    { 
+        CloseCookieBanner(WebDriverWrapper.WaitForElementToBePresent);
     }
+}
 
   

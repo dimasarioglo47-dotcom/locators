@@ -18,8 +18,8 @@ public static class SaveSlideValidation
     {
         using (new AssertionScope())
         {
-            actual.Should().Be(expected.UrlResult);
-            actual.Should().Be(expected.TitleResult);
+            actual.UrlResult.Should().Be(expected.UrlResult);
+            actual.TitleResult.Should().Be(expected.TitleResult);
         }
     }
 

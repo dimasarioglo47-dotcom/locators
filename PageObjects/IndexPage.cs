@@ -50,6 +50,7 @@ public sealed class IndexPage : BasePage
         try
         {
             WebDriverWrapper.WaitDownload(fileName);
+            Logger.Info("File Download");
             return true;
         }
         catch (WebDriverTimeoutException)
@@ -63,7 +64,7 @@ public sealed class IndexPage : BasePage
     public InsightsPage SelectInsights()
     {
         WebDriverWrapper.Click(LinkTextInsights);
-  
+        Logger.Info("Invoke SelectInsights");
         return new InsightsPage(WebDriverWrapper);
     }
 }

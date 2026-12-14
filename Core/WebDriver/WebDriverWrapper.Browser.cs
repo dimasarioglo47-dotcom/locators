@@ -11,7 +11,7 @@ public partial class WebDriverWrapper
     public   WebDriverWrapper(BrowserType browserType)
     {
         _driver = WebDriverFactory.CreateWebDriver(browserType);
-        WebDriverWait = new WebDriverWait(_driver,TimeSpan.FromSeconds(20));
+        WebDriverWait = new WebDriverWait(_driver,TimeSpan.FromSeconds(Config.WaitSeconds));
         WebDriverWait.IgnoreExceptionTypes(
             typeof(ElementNotInteractableException),
             typeof(StaleElementReferenceException));
@@ -31,9 +31,9 @@ public partial class WebDriverWrapper
         _driver.Dispose();
     }
 
-    public void NavigateTo(string Url)
+    public void NavigateTo(string url)
     {
-        _driver.Navigate().GoToUrl(Url);
+        _driver.Navigate().GoToUrl(url);
     }
 
     public string GetTitle()=>_driver.Title;

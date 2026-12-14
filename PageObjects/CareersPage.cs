@@ -17,6 +17,7 @@ public sealed class CareersPage : BasePage
     public JobsPage NavigateToJobs()
     {
         WebDriverWrapper.Click(ButtonStartYourSearch);
+        Logger.Info("Invoke NavigateToJobs");
         return new JobsPage(WebDriverWrapper);
     }
 }

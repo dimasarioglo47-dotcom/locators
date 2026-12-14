@@ -21,7 +21,6 @@ public class EpamTests
     private static IEnumerable<TestCaseData> FileName()
     {
         yield return  new TestCaseData(TestData.Load().FileName);
-            
     }
     
     [SetUp]
@@ -32,9 +31,6 @@ public class EpamTests
     WebDriverWrapper.StartBrowser();
     WebDriverWrapper.NavigateTo(Config.BaseUrl);
     _indexPage = new IndexPage(WebDriverWrapper);
-    
-        
-        
     }
 
      [TestCaseSource(nameof(JobSearchData))]

@@ -1,5 +1,6 @@
 using NLog;
-using OpenQA.Selenium.DevTools;
+using OpenQA.Selenium.BiDi.BrowsingContext;
+
 
 namespace selenium.Core;
 
@@ -7,8 +8,15 @@ public class Logger
 {
     private readonly ILogger _logger;
 
-    public Logger()
+    public Logger(string name)
     {
-        _logger = LogManager.GetCurrentClassLogger();
+        _logger = LogManager.GetLogger(name);
     }
+
+    public void Info(string massage)
+    {
+        _logger.Info(massage);
+    }
+
+
 }
