@@ -8,9 +8,9 @@ public class TestData
     public List<SearchModel> JobSearch { get; set;  }
     public string FileName { get; set; }
 
-    public static TestData? Load()
+    public static TestData Load()
     {
-        return JsonSerializer.Deserialize<TestData>(File.ReadAllText(Config.TestDataPath));
+        return JsonSerializer.Deserialize<TestData>(File.ReadAllText(Config.TestDataPath)) ?? throw new InvalidOperationException();
     }
 }
 

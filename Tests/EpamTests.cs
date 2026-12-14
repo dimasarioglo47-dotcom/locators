@@ -1,10 +1,12 @@
 ﻿using NUnit.Framework;
+using NUnit.Framework.Interfaces;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using selenium.Core;
 using selenium.Core.WebDriver;
 using selenium.Data;
 using selenium.PageObjects;
+using selenium.Validation;
 
 namespace selenium.Tests;
 
@@ -16,6 +18,12 @@ public class EpamTests
 
     private static IEnumerable<TestCaseData>? JobSearchData() =>
         TestData.Load()?.JobSearch.Select(x => new TestCaseData(x.ProgramLanguage, x.Country));
+    private static IEnumerable<TestCaseData> FileName()
+    {
+        yield return  new TestCaseData(TestData.Load().FileName);
+            
+    }
+    
     [SetUp]
     public void SetUp()
     {
@@ -48,12 +56,12 @@ public class EpamTests
          Assert.That(applicationPage.IsApplicationFormDisplayed(), Is.True);
     }
     
-    [TestCase("Code_of_Ethical_Conduct.pdf")]
+    [TestCaseSource(nameof(FileName))]
     public void ValidateFile(string filename)
     {
         
-       bool result=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded(filename);
-       Assert.That(result,Is.True);
+       bool actual=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded(filename);
+       FileValidation.ValidateFileDownloaded(actual,true);
     }
     [TestCase(2)]
     public void ValidateTitle(int count)
@@ -63,17 +71,30 @@ public class EpamTests
             .ClickOnTheReadMore();
         bool urlResult = insightsPage.IsCurrentUrl(saveLinkValue);
         bool titleResult = insightsPage.IsTheTitle(slideText);
-        Assert.Multiple(() =>
+        SaveSlide actual = new SaveSlide()
         {
-            Assert.That(urlResult, Is.True);
-            Assert.That(titleResult, Is.True);
-        });
+            UrlResult = urlResult,
+            TitleResult = titleResult
+        };
+        SaveSlide expected = new SaveSlide()
+        {
+            UrlResult = true,
+            TitleResult = true
+        };
+        SaveSlideValidation.ValidateResult(actual, expected);
     }
 
     [TearDown]
     public void TearDown()
     {
-        WebDriverWrapper.ScreenShoot();
+        if(TestContext.CurrentContext.Result.Outcome.Status==TestStatus.Failed)
+        {
+           try
+           {
+               WebDriverWrapper.ScreenShoot();
+           }
+           finally{WebDriverWrapper.Close();}
+        }
         WebDriverWrapper.Close();
     }
 }
