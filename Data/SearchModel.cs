@@ -7,6 +7,8 @@ public class TestData
 {
     public List<SearchModel> JobSearch { get; set;  }
     public string FileName { get; set; }
+    
+    public int SliderCount { get; set; }
 
     public static TestData Load()
     {

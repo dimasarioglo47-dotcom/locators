@@ -30,7 +30,6 @@ public sealed class JobsPage : BasePage
     {
        WebDriverWrapper.Click(_showTheList);
          WebDriverWrapper.EnterText(_countryInput,country);
-        WebDriverWrapper.EnterText(_countryInput,Keys.Enter);
         return this;
     }
 

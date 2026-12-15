@@ -48,13 +48,15 @@ public partial class WebDriverWrapper
 
     public void Click(By by) => Click(WaitForElementToBePresent, by);
 
-    public void EnterText(Func<By,IWebElement> WaitForElement, By by,string text)
+    public void EnterText(Func<By,IWebElement> waitForElement, By by,string text)
     {
-        var el = WaitForElement(by);
+        var el = waitForElement(by);
         el.Clear();
         el.SendKeys(text);
-
+        el.SendKeys(Keys.Enter);
     }
+   
+
     public void EnterText(By by,string text)=> EnterText(WaitForElementToBePresent,by,text);
 
     public IWebElement FindByChild(Func<By,IWebElement> waitForElement,By by,string childName)
@@ -87,13 +89,13 @@ public partial class WebDriverWrapper
         return WebDriverWait.Until(_ => File.Exists(filepath) && !File.Exists(filepath + PartialDownloadExtension) ? filepath : null);
         
     }
-     public void LeftSwipeOnce(By by,int SwipeSteps)
+     public void LeftSwipeOnce(By by,int swipeSteps)
     {
         IWebElement element = WaitForElementToBePresent(by);
         int move = -(element.Size.Width / 2);
-        int step = move / SwipeSteps;
+        int step = move / swipeSteps;
         var actions = new Actions(_driver).ClickAndHold(element);
-        for (int i = 0; i < SwipeSteps; i++)
+        for (int i = 0; i < swipeSteps; i++)
         {
             actions.MoveByOffset(step, 0);
 

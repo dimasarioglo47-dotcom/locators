@@ -8,7 +8,7 @@ public class Config
     //const
     private const string BaseUrlKey = "BaseUrl";
     private const string WaitSecondsKey = "Seconds";
-    private const string DataPathKey = "Data";
+  
     private const string TestDataPathKey = "TestData";
     private const string BrowserKey = "Browser";  
      private const string DownloaDirKey = "DownloadDir";

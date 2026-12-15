@@ -1,4 +1,5 @@
-﻿using NUnit.Framework;
+﻿using FluentAssertions.Execution;
+using NUnit.Framework;
 using NUnit.Framework.Interfaces;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
@@ -22,12 +23,17 @@ public class EpamTests
     {
         yield return  new TestCaseData(TestData.Load().FileName);
     }
+
+    private static IEnumerable<TestCaseData> SliderCount()
+    {
+        yield return new TestCaseData(TestData.Load().SliderCount);
+    }
     
     [SetUp]
     public void SetUp()
     {
     Directory.CreateDirectory(Config.DowloadDir);
-    WebDriverWrapper = new WebDriverWrapper(BrowserType.Edge);
+    WebDriverWrapper = new WebDriverWrapper(Config.BrowserType);
     WebDriverWrapper.StartBrowser();
     WebDriverWrapper.NavigateTo(Config.BaseUrl);
     _indexPage = new IndexPage(WebDriverWrapper);
@@ -59,7 +65,7 @@ public class EpamTests
        bool actual=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded(filename);
        FileValidation.ValidateFileDownloaded(actual,true);
     }
-    [TestCase(2)]
+    [TestCaseSource(nameof(SliderCount))]
     public void ValidateTitle(int count)
     {
         InsightsPage insightsPage =_indexPage
