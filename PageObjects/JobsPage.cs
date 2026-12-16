@@ -28,7 +28,7 @@ public sealed class JobsPage : BasePage
     public JobsPage SelectCountry(string country)
     {
        WebDriverWrapper.Click(_showTheList);
-         WebDriverWrapper.EnterText(_countryInput,country);
+         WebDriverWrapper.EnterTextAndSubmit(_countryInput,country);
         return this;
     }
 
