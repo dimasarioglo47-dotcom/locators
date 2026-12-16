@@ -14,12 +14,11 @@ public class Config
      private const string DownloaDirKey = "DownloadDir";
     public static string AppSettingsFileName => "appsettings.json";
 
-    public static string BaseUrl { get; private set; }
+    public static string BaseUrl { get; private set; } = null!;
     public static BrowserType BrowserType { get; private set; }
     public static int WaitSeconds { get; private set; }
-    public static string TestDataPath { get; private set; }
-
-    public static string DowloadDir { get; private set; }
+    public static string TestDataPath { get; private set; } = null!;
+    public static string DowloadDir { get; private set; } = null!;
 
     static Config() => Init();
 

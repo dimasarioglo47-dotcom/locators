@@ -35,7 +35,6 @@ public abstract class BaseTest
     public void SetUp()
     {
         ExtentTestManager.CreateSubTest(TestContext.CurrentContext.Test.Name);
-        Directory.CreateDirectory(Config.DowloadDir);
         WebDriverWrapper = new WebDriverWrapper(Config.BrowserType);
         WebDriverWrapper.StartBrowser();
         WebDriverWrapper.NavigateTo(Config.BaseUrl);
@@ -46,6 +45,7 @@ public abstract class BaseTest
     {
         try
         {
+            Directory.CreateDirectory(Config.DowloadDir);
             ExtentService.GetExtent().Flush();
         }
         catch (Exception ex)

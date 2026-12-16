@@ -7,7 +7,16 @@ namespace selenium.Core.WebDriver;
 public partial class WebDriverWrapper
 {
     private const int MaxAttempt = 5;
-    private const string PartialDownloadExtension = ".crdownload";
+
+    private static readonly string[] PartialDownloadExtension = new string[]
+    {
+        ".crdownload",
+        ".part",
+        ".partial",
+        ".tmp",
+        ".download"
+    };
+
     public IWebElement WaitForElementToBePresent(By by)
     {
         IWebElement displayedElement = WebDriverWait
@@ -85,9 +94,8 @@ public partial class WebDriverWrapper
     public string WaitDownload(string filename)
     {
        var filepath = Path.Combine(Config.DowloadDir,filename);
-       
-        return WebDriverWait.Until(_ => File.Exists(filepath) && !File.Exists(filepath + PartialDownloadExtension) ? filepath : null);
-        
+      
+       return WebDriverWait.Until(_ => File.Exists(filepath) && !PartialDownloadExtension.Any(ext=>File.Exists(filepath+ext)) ? filepath : null);
     }
      public void LeftSwipeOnce(By by,int swipeSteps)
     {
