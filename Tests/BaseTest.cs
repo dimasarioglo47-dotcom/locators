@@ -29,7 +29,7 @@ public abstract class BaseTest
     [OneTimeSetUp]
     public void OneSetUp()
     {
-        if(File.Exists(Config.DowloadDir)) File.Delete(Config.DowloadDir);
+        if(Directory.Exists(Config.DowloadDir)) Directory.Delete(Config.DowloadDir,true);
         ExtentTestManager.CreateMainTest(GetType().Name);
     }
     [SetUp]

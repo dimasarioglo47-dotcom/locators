@@ -1,6 +1,5 @@
 using JobSearchAutomation.Tests;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Interactions;
 using selenium.Core.WebDriver;
 
 namespace selenium.PageObjects;

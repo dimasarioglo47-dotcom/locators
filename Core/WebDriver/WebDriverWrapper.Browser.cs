@@ -1,4 +1,3 @@
-using System.Security.Policy;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 
@@ -6,7 +5,7 @@ namespace selenium.Core.WebDriver;
 
 public partial class WebDriverWrapper
 {
-    protected readonly IWebDriver _driver;
+    private readonly IWebDriver _driver;
     public WebDriverWait WebDriverWait { get;  }
     
     public   WebDriverWrapper(BrowserType browserType)
