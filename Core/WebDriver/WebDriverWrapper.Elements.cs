@@ -57,16 +57,17 @@ public partial class WebDriverWrapper
 
     public void Click(By by) => Click(WaitForElementToBePresent, by);
 
-    public void EnterText(Func<By,IWebElement> waitForElement, By by,string text)
+    public void EnterText(Func<By,IWebElement> waitForElement, By by,string text,bool pressEnter)
     {
         var el = waitForElement(by);
         el.Clear();
         el.SendKeys(text);
-        el.SendKeys(Keys.Enter);
+        if (pressEnter)el.SendKeys(Keys.Enter);
+
     }
    
 
-    public void EnterText(By by,string text)=> EnterText(WaitForElementToBePresent,by,text);
+   
 
     public IWebElement FindByChild(Func<By,IWebElement> waitForElement,By by,string childName)
     {
@@ -75,6 +76,9 @@ public partial class WebDriverWrapper
         return elementParent.FindElement(By.Name(childName));
 
     }
+    public void EnterText(By by, string text) => EnterText(WaitForElementToBePresent, by, text, pressEnter: false);
+
+    public void EnterTextAndSubmit(By by, string text) => EnterText(WaitForElementToBePresent, by, text, pressEnter: true);
 
     public void ScrollToElement(Func<By, IWebElement> waitForElement,By by)
     {

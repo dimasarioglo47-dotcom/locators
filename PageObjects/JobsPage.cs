@@ -41,7 +41,7 @@ public sealed class JobsPage : BasePage
 
     public JobsPage InputProgramLanguage(string programLanguage)
     {
-         WebDriverWrapper.EnterText(_languageInput,programLanguage);
+         WebDriverWrapper.EnterTextAndSubmit(_languageInput,programLanguage);
           return this;
     }
 
