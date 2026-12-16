@@ -24,3 +24,11 @@ public static class SaveSlideValidation
     }
 
 }
+
+public static class RemoteJobSearch
+{
+    public static void ValidateJobSearch(bool actual,bool expected)
+    {
+        actual.Should().Be(expected);
+    }
+}

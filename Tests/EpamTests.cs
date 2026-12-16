@@ -18,15 +18,17 @@ public class EpamTests:BaseTest
             .NavigateToCareers()
             .NavigateToJobs();
         jobsPage.CloseCookieBanner();
-        jobsPage
+        bool result=
+            jobsPage
             .SelectCountry(country)
             .ClickRemoteCheckbox()
             .InputProgramLanguage(programLanguage)
             .ClickSubmit()
-            .SelectLastJob();
-        ApplicationPage applicationPage = jobsPage.ClickApply();
-         Assert.That(applicationPage.IsApplicationFormDisplayed(), Is.True);
-    }
+            .SelectLastJob()
+            .ClickApply()
+            .IsApplicationFormDisplayed();
+        RemoteJobSearch.ValidateJobSearch(result,true);
+     }
     
     [TestCaseSource(nameof(FileName))]
     public void ValidateFile(string filename)

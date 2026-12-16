@@ -25,7 +25,7 @@ public abstract class BasePage
         Logger = new Logger(GetType().Name);
     }
 
-    public void CloseCookieBanner(Func<By,IWebElement> WaitForElement) 
+    public void CloseCookieBanner(Func<By,IWebElement> waitForElement) 
     {
         
         WebDriverWrapper.Click(_acceptCookiesButton);
@@ -33,10 +33,9 @@ public abstract class BasePage
         Logger.Info("Invoke method CloseCookieBanner");
         
     }
-    public void CloseCookieBanner()
-    { 
-        CloseCookieBanner(WebDriverWrapper.WaitForElementToBePresent);
-    }
+
+    public void CloseCookieBanner() => CloseCookieBanner(WebDriverWrapper.WaitForElementToBePresent);
+
 }
 
   
