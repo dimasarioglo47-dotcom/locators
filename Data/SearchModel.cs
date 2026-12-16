@@ -5,8 +5,8 @@ namespace selenium.Data;
 
 public class TestData
 {
-    public List<SearchModel> JobSearch { get; set; }
-    public string FileName { get; set; }
+    public required List<SearchModel> JobSearch { get; set; }
+    public required string FileName { get; set; }
 
     public int SliderCount { get; set; }
 
@@ -19,6 +19,6 @@ public class TestData
 
 public class SearchModel
 {
-    public string ProgramLanguage { get; set; }
-    public string Country { get; set; }
+    public required string ProgramLanguage { get; set; }
+    public required string Country { get; set; }
 }
