@@ -59,15 +59,16 @@ public abstract class BaseTest
         var status = TestContext.CurrentContext.Result.Outcome.Status;
         try
         {
+            var screenShootPath = WebDriverWrapper.ScreenShoot();
+            var media = MediaEntityBuilder.CreateScreenCaptureFromPath(screenShootPath).Build();
             switch (status)
             {
                 case TestStatus.Failed:
-                    var screenShootPath = WebDriverWrapper.ScreenShoot();
-                    var media = MediaEntityBuilder.CreateScreenCaptureFromPath(screenShootPath).Build();
                     ReportLog.Fail("Test FAILED",media);
                     break;
                 case TestStatus.Passed:
-                    ReportLog.Pass("Test PASSED");
+                   
+                    ReportLog.Pass("Test PASSED",media);
                     break;
                 case TestStatus.Skipped:
                     ReportLog.Skip("Test SKIPPED");

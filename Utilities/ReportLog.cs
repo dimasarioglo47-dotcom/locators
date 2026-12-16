@@ -4,8 +4,9 @@ namespace selenium.PageObjects;
 
 public class ReportLog
 {
-    public static void Pass(string msg) => ExtentTestManager.GetTest().Pass(msg);
+    public static void Pass(string msg,Media? media = null)=>ExtentTestManager.GetTest().Pass(msg, media);
     
+
     public static void Fail(string msg, Media media = null) => ExtentTestManager.GetTest().Fail(msg, media);
     
     public static void Skip(string msg) => ExtentTestManager.GetTest().Skip(msg);
