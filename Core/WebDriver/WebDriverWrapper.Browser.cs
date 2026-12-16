@@ -42,7 +42,7 @@ public partial class WebDriverWrapper
         return new Uri(_driver.Url).AbsolutePath;
     }
 
-    public void ScreenShoot()
+    public string ScreenShoot()
     {
         var dir = Path.Combine(Directory.GetCurrentDirectory(), "screenshoot");
         Directory.CreateDirectory(dir);
@@ -53,6 +53,8 @@ public partial class WebDriverWrapper
             screenshot.SaveAsFile(path);
 
         }
+
+        return path;
     }
     
 }

@@ -1,3 +1,4 @@
+using AventStack.ExtentReports;
 using AventStack.ExtentReports.Model;
 using NUnit.Framework;
 using NUnit.Framework.Interfaces;
@@ -61,8 +62,9 @@ public abstract class BaseTest
             switch (status)
             {
                 case TestStatus.Failed:
-                    ReportLog.Fail("Test FAILED");
-                    WebDriverWrapper.ScreenShoot();
+                    var screenShootPath = WebDriverWrapper.ScreenShoot();
+                    var media = MediaEntityBuilder.CreateScreenCaptureFromPath(screenShootPath).Build();
+                    ReportLog.Fail("Test FAILED",media);
                     break;
                 case TestStatus.Passed:
                     ReportLog.Pass("Test PASSED");
