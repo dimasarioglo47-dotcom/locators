@@ -6,23 +6,23 @@ namespace selenium.PageObjects;
 
 public class ExtentService
 {
-    public static ExtentReports extent;
+    public static ExtentReports? Extent;
     
 
     public static ExtentReports GetExtent()
     {
-        if (extent is null) 
+        if (Extent is null) 
         {
-            extent = new ExtentReports(); 
+            Extent = new ExtentReports(); 
             string reportDir = Path.Combine(AppContext.BaseDirectory, "Reports"); 
             if (!Directory.Exists(reportDir))Directory.CreateDirectory(reportDir); 
             string path = Path.Combine(reportDir, "Report.html"); 
             var reporter = new ExtentSparkReporter(path); 
             reporter.Config.ReportName = "Test Automation Report"; 
-            extent.AttachReporter(reporter);
+            Extent.AttachReporter(reporter);
 
         }
-        return extent;
+        return Extent;
     }
 
 

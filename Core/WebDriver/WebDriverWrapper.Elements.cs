@@ -8,7 +8,7 @@ public partial class WebDriverWrapper
 {
     private const int MaxAttempt = 5;
 
-    private static readonly string[] PartialDownloadExtension = new string[]
+    private static readonly string[] PartialDownloadExtension = new[]
     {
         ".crdownload",
         ".part",
@@ -91,11 +91,13 @@ public partial class WebDriverWrapper
     }
 
     public void ScrollToElement(By by) => ScrollToElement(WaitForElementToBePresent, by);
-    public string WaitDownload(string filename)
+    public void WaitDownload(string filename)
     {
        var filepath = Path.Combine(Config.DowloadDir,filename);
       
-       return WebDriverWait.Until(_ => File.Exists(filepath) && !PartialDownloadExtension.Any(ext=>File.Exists(filepath+ext)) ? filepath : null);
+       WebDriverWait.Until(_ => File.Exists(filepath) &&
+              new FileInfo(filepath).Length >0 && 
+              !PartialDownloadExtension.Any(ext=>File.Exists(filepath+ext)) ? filepath : null);
     }
      public void LeftSwipeOnce(By by,int swipeSteps)
     {
