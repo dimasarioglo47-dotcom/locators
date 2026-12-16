@@ -1,0 +1,30 @@
+using System.Runtime.CompilerServices;
+using AventStack.ExtentReports;
+
+namespace selenium.PageObjects;
+
+public class ExtentTestManager
+{
+    [ThreadStatic]
+    private static ExtentTest mainTest;
+ 
+    [ThreadStatic]
+    private static ExtentTest subTest;
+
+    public static ExtentTest CreateMainTest(string testName, string description = null)
+    {
+        mainTest = ExtentService.GetExtent().CreateTest(testName,description);
+        return mainTest;
+    }
+    [MethodImpl(MethodImplOptions.Synchronized)]
+    public static ExtentTest CreateSubTest(string testName, string description = null)
+    {
+        subTest = mainTest.CreateNode(testName, description);
+        return subTest;
+    }
+    [MethodImpl(MethodImplOptions.Synchronized)]
+    public static ExtentTest GetTest()
+    {
+        return subTest;
+    }
+}

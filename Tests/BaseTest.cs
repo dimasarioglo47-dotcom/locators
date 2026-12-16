@@ -1,3 +1,4 @@
+using AventStack.ExtentReports.Model;
 using NUnit.Framework;
 using NUnit.Framework.Interfaces;
 using selenium.Core;
@@ -23,25 +24,58 @@ public abstract class BaseTest
     {
         yield return new TestCaseData(TestData.Load().SliderCount);
     }
-    
+
+    [OneTimeSetUp]
+    public void OneSetUp()
+    {
+        ExtentTestManager.CreateMainTest(GetType().Name);
+    }
     [SetUp]
     public void SetUp()
     {
+        ExtentTestManager.CreateSubTest(TestContext.CurrentContext.Test.Name);
         Directory.CreateDirectory(Config.DowloadDir);
         WebDriverWrapper = new WebDriverWrapper(Config.BrowserType);
         WebDriverWrapper.StartBrowser();
         WebDriverWrapper.NavigateTo(Config.BaseUrl);
         IndexPage = new IndexPage(WebDriverWrapper);
     }
+    [OneTimeTearDown]
+    public void OneTimeTearDown()
+    {
+        try
+        {
+            ExtentService.GetExtent().Flush();
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Exception during teardown: " + ex.Message);
+        }
+    }
     [TearDown]
     public void TearDown()
     {
+        var status = TestContext.CurrentContext.Result.Outcome.Status;
         try
-        { 
-            if (TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed)
+        {
+            switch (status)
             {
-                WebDriverWrapper.ScreenShoot();
+                case TestStatus.Failed:
+                    ReportLog.Fail("Test FAILED");
+                    WebDriverWrapper.ScreenShoot();
+                    break;
+                case TestStatus.Passed:
+                    ReportLog.Pass("Test PASSED");
+                    break;
+                case TestStatus.Skipped:
+                    ReportLog.Skip("Test SKIPPED");
+                    break;
+                default:
+                    ReportLog.Info($"Test was finished with {status}");
+                    break;
+                
             }
+           
         }
         finally
         {
