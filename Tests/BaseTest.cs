@@ -1,11 +1,11 @@
 using AventStack.ExtentReports;
-using AventStack.ExtentReports.Model;
 using NUnit.Framework;
 using NUnit.Framework.Interfaces;
 using selenium.Core;
 using selenium.Core.WebDriver;
 using selenium.Data;
 using selenium.PageObjects;
+using selenium.Utilities;
 
 namespace selenium.Tests;
 

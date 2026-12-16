@@ -1,6 +1,4 @@
-using NLog.LayoutRenderers.Wrappers;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Interactions;
 using selenium.Core.WebDriver;
 
 namespace selenium.PageObjects;
@@ -14,7 +12,6 @@ public sealed class InsightsPage:BasePage
     private static readonly By SlideText = By.XPath("//div[contains(@class,'owl-item') and contains(@class,'active')]//span");
     private static readonly By ReadMoreText = By.CssSelector("div.owl-item.active a");
     private static readonly By H1PageTitle = By.XPath("//h1//span/span");
-    private static readonly By TextTitle = By.CssSelector(".single-section-full-width__content-container .text");
     private IWebElement ActiveSlide => WebDriverWrapper.WaitForElementToBePresent(SlideText);
 
     public InsightsPage(WebDriverWrapper webDriverWrapper) : base(webDriverWrapper)
@@ -28,7 +25,7 @@ public sealed class InsightsPage:BasePage
         {
             var before = ActiveSlide.Text;
             WebDriverWrapper.LeftSwipeOnce(Slide,5);
-            WebDriverWrapper.WaitForValueToChange<string>(()=>ActiveSlide.Text,before);
+            WebDriverWrapper.WaitForValueToChange(()=>ActiveSlide.Text,before);
         }
 
         return this;

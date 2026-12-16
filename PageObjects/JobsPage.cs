@@ -5,8 +5,7 @@ namespace selenium.PageObjects;
 
 public sealed class JobsPage : BasePage
 {
-    //const
-    private const string AriaExpandedAttribute = "aria-expanded";
+
 
 
 
@@ -17,12 +16,12 @@ public sealed class JobsPage : BasePage
     private readonly By _languageInput = By.CssSelector("[data-testid='search-input']");
     private readonly By _submitSearchButton = By.Name("submit_search_box_button");
     private readonly By _lastJobCard = By.XPath("(//a[@data-testid='job-card-link'])[last()]");
-    private readonly By _ApplyButton = By.CssSelector("button[type='submit']");
-    private WebDriverWrapper WebDriverWrapper {get;set;}
+    private readonly By _applyButton = By.CssSelector("button[type='submit']");
+   
 
     public JobsPage(WebDriverWrapper webDriverWrapper) : base(webDriverWrapper)
     {
-        WebDriverWrapper = webDriverWrapper;
+
         }
     
 
@@ -59,7 +58,7 @@ public sealed class JobsPage : BasePage
 
     public ApplicationPage ClickApply()
     {
-      WebDriverWrapper.Click(_ApplyButton);
+      WebDriverWrapper.Click(_applyButton);
       
         return new ApplicationPage(WebDriverWrapper);
     }

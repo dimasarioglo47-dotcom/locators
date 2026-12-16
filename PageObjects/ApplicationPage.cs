@@ -1,4 +1,3 @@
-using NLog;
 using OpenQA.Selenium;
 using selenium.Core.WebDriver;
 

@@ -1,8 +1,7 @@
 using AventStack.ExtentReports;
 using AventStack.ExtentReports.Reporter;
 
-
-namespace selenium.PageObjects;
+namespace selenium.Utilities;
 
 public class ExtentService
 {
