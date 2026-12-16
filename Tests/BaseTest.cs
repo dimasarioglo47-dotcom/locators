@@ -39,13 +39,13 @@ public abstract class BaseTest
         WebDriverWrapper.StartBrowser();
         WebDriverWrapper.NavigateTo(Config.BaseUrl);
         IndexPage = new IndexPage(WebDriverWrapper);
+        Directory.CreateDirectory(Config.DowloadDir);
     }
     [OneTimeTearDown]
     public void OneTimeTearDown()
     {
         try
         {
-            Directory.CreateDirectory(Config.DowloadDir);
             ExtentService.GetExtent().Flush();
         }
         catch (Exception ex)

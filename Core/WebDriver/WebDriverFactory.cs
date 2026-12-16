@@ -33,6 +33,7 @@ public static class WebDriverFactory
                 options.SetPreference("browser.download.useDownloadDir", true);
                 options.SetPreference("browser.helperApps.neverAsk.saveToDisk", "application/pdf");
                 options.SetPreference("pdfjs.disabled", true);
+                options.BinaryLocation = "/snap/firefox/current/usr/lib/firefox/firefox";
                 return new FirefoxDriver(options);
             }
             case BrowserType.Edge:
