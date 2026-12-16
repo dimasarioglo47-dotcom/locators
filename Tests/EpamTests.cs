@@ -1,50 +1,20 @@
-﻿using FluentAssertions.Execution;
-using NUnit.Framework;
-using NUnit.Framework.Interfaces;
-using OpenQA.Selenium;
-using OpenQA.Selenium.Chrome;
-using selenium.Core;
-using selenium.Core.WebDriver;
-using selenium.Data;
+﻿using NUnit.Framework;
 using selenium.PageObjects;
 using selenium.Validation;
 
 namespace selenium.Tests;
 
 [TestFixture]
-public class EpamTests
+public class EpamTests:BaseTest
 {
-    private WebDriverWrapper WebDriverWrapper {get;set;}
-    private IndexPage _indexPage = null!;
-
-    private static IEnumerable<TestCaseData>? JobSearchData() =>
-        TestData.Load()?.JobSearch.Select(x => new TestCaseData(x.ProgramLanguage, x.Country));
-    private static IEnumerable<TestCaseData> FileName()
-    {
-        yield return  new TestCaseData(TestData.Load().FileName);
-    }
-
-    private static IEnumerable<TestCaseData> SliderCount()
-    {
-        yield return new TestCaseData(TestData.Load().SliderCount);
-    }
-    
-    [SetUp]
-    public void SetUp()
-    {
-    Directory.CreateDirectory(Config.DowloadDir);
-    WebDriverWrapper = new WebDriverWrapper(Config.BrowserType);
-    WebDriverWrapper.StartBrowser();
-    WebDriverWrapper.NavigateTo(Config.BaseUrl);
-    _indexPage = new IndexPage(WebDriverWrapper);
-    }
+ 
 
      [TestCaseSource(nameof(JobSearchData))]
     public void RemoteJobSearch_ByCountryAndLanguage_LeadsToApplyForm(string programLanguage, string country)
      {
        
-        _indexPage.CloseCookieBanner();
-        JobsPage jobsPage = _indexPage
+        IndexPage.CloseCookieBanner();
+        JobsPage jobsPage = IndexPage
             .NavigateToCareers()
             .NavigateToJobs();
         jobsPage.CloseCookieBanner();
@@ -62,13 +32,13 @@ public class EpamTests
     public void ValidateFile(string filename)
     {
         
-       bool actual=_indexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded(filename);
+       bool actual=IndexPage.MoveToFooter().ClickToLinkTextCodeOfEthicalConduct().IsFileDownloaded(filename);
        FileValidation.ValidateFileDownloaded(actual,true);
     }
     [TestCaseSource(nameof(SliderCount))]
     public void ValidateTitle(int count)
     {
-        InsightsPage insightsPage =_indexPage
+        InsightsPage insightsPage =IndexPage
             .SelectInsights().SwipeCarousel(count).SaveSlideData(out var saveLinkValue, out var slideText)
             .ClickOnTheReadMore();
         bool urlResult = insightsPage.IsCurrentUrl(saveLinkValue);
@@ -86,17 +56,6 @@ public class EpamTests
         SaveSlideValidation.ValidateResult(actual, expected);
     }
 
-    [TearDown]
-    public void TearDown()
-    {
-        if(TestContext.CurrentContext.Result.Outcome.Status==TestStatus.Failed)
-        {
-           try
-           {
-               WebDriverWrapper.ScreenShoot();
-           }
-           finally{WebDriverWrapper.Close();}
-        }
-        WebDriverWrapper.Close();
+ 
+        
     }
-}

@@ -26,3 +26,7 @@ nunit-*.xml
 
 # Logs
 *.log
+screenshoot/
+Download/
+logs/
+*.txt
