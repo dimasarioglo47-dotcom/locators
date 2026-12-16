@@ -33,7 +33,7 @@ public sealed class IndexPage : BasePage
     public IndexPage MoveToFooter()
     { 
         WebDriverWrapper.ScrollToElement(Footer);
-        
+        Logger.Info("Move to Footer");
        return this;
     }
 

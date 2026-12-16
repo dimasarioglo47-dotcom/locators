@@ -46,6 +46,7 @@ public sealed class InsightsPage:BasePage
     public InsightsPage ClickOnTheReadMore()
     {
         WebDriverWrapper.Click(ReadMoreText);
+        Logger.Info("Click on the ReadMore");
         return this;
     }
 
