@@ -1,7 +1,6 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Interactions;
 
-
 namespace selenium.Core.WebDriver;
 
 public partial class WebDriverWrapper
@@ -19,11 +18,10 @@ public partial class WebDriverWrapper
 
     public IWebElement WaitForElementToBePresent(By by)
     {
-        IWebElement displayedElement = WebDriverWait
+        var displayedElement = WebDriverWait
             .Until(d => d.FindElements(by)
                 .FirstOrDefault(e => e is { Displayed: true, Enabled: true }));
         return displayedElement;
-
     }
 
     public void WaitForElementToDisappear(By by)
@@ -31,12 +29,11 @@ public partial class WebDriverWrapper
         WebDriverWait.Until(d => !d.FindElements(by).Any(e => e.Displayed));
     }
 
-    public void Click(Func<By,IWebElement> waitForElement, By by)
+    public void Click(Func<By, IWebElement> waitForElement, By by)
     {
         var el = waitForElement(by);
         Exception? lastError = null;
-        for(int i=1;i<=MaxAttempt;i++)
-        {
+        for (var i = 1; i <= MaxAttempt; i++)
             try
             {
                 el.Click();
@@ -51,76 +48,81 @@ public partial class WebDriverWrapper
             {
                 lastError = ex;
             }
-        }
-        throw new WebDriverException($"Can't click {MaxAttempt}",lastError);
+
+        throw new WebDriverException($"Can't click {MaxAttempt}", lastError);
     }
 
-    public void Click(By by) => Click(WaitForElementToBePresent, by);
+    public void Click(By by)
+    {
+        Click(WaitForElementToBePresent, by);
+    }
 
-    public void EnterText(Func<By,IWebElement> waitForElement, By by,string text,bool pressEnter)
+    public void EnterText(Func<By, IWebElement> waitForElement, By by, string text, bool pressEnter)
     {
         var el = waitForElement(by);
         el.Clear();
         el.SendKeys(text);
-        if (pressEnter)el.SendKeys(Keys.Enter);
-
+        if (pressEnter) el.SendKeys(Keys.Enter);
     }
-   
 
-   
 
-    public IWebElement FindByChild(Func<By,IWebElement> waitForElement,By by,string childName)
+    public IWebElement FindByChild(Func<By, IWebElement> waitForElement, By by, string childName)
     {
-        
         var elementParent = waitForElement(by);
         return elementParent.FindElement(By.Name(childName));
-
     }
-    public void EnterText(By by, string text) => EnterText(WaitForElementToBePresent, by, text, pressEnter: false);
 
-    public void EnterTextAndSubmit(By by, string text) => EnterText(WaitForElementToBePresent, by, text, pressEnter: true);
-
-    public void ScrollToElement(Func<By, IWebElement> waitForElement,By by)
+    public void EnterText(By by, string text)
     {
-        IWebElement element = waitForElement(by);
-        int currentY = 0;
-        int previousY = -1;
+        EnterText(WaitForElementToBePresent, by, text, false);
+    }
+
+    public void EnterTextAndSubmit(By by, string text)
+    {
+        EnterText(WaitForElementToBePresent, by, text, true);
+    }
+
+    public void ScrollToElement(Func<By, IWebElement> waitForElement, By by)
+    {
+        var element = waitForElement(by);
+        var currentY = 0;
+        var previousY = -1;
         while (currentY != previousY)
         {
             previousY = currentY;
             new Actions(_driver).ScrollToElement(element).Perform();
             currentY = element.Location.Y;
         }
-
     }
 
-    public void ScrollToElement(By by) => ScrollToElement(WaitForElementToBePresent, by);
+    public void ScrollToElement(By by)
+    {
+        ScrollToElement(WaitForElementToBePresent, by);
+    }
+
     public void WaitDownload(string filename)
     {
-       var filepath = Path.Combine(Config.DowloadDir,filename);
-      
-       WebDriverWait.Until(_ => File.Exists(filepath) &&
-              new FileInfo(filepath).Length >0 && 
-              !PartialDownloadExtension.Any(ext=>File.Exists(filepath+ext)) ? filepath : null);
+        var filepath = Path.Combine(Config.DowloadDir, filename);
+
+        WebDriverWait.Until(_ => File.Exists(filepath) &&
+                                 new FileInfo(filepath).Length > 0 &&
+                                 !PartialDownloadExtension.Any(ext => File.Exists(filepath + ext))
+            ? filepath
+            : null);
     }
-     public void LeftSwipeOnce(By by,int swipeSteps)
+
+    public void LeftSwipeOnce(By by, int swipeSteps)
     {
-        IWebElement element = WaitForElementToBePresent(by);
-        int move = -(element.Size.Width / 2);
-        int step = move / swipeSteps;
+        var element = WaitForElementToBePresent(by);
+        var move = -(element.Size.Width / 2);
+        var step = move / swipeSteps;
         var actions = new Actions(_driver).ClickAndHold(element);
-        for (int i = 0; i < swipeSteps; i++)
-        {
-            actions.MoveByOffset(step, 0);
-
-        }
+        for (var i = 0; i < swipeSteps; i++) actions.MoveByOffset(step, 0);
         actions.Release().Perform();
-
     }
+
     public void WaitForValueToChange<T>(Func<T> getValue, T oldValue)
-{
-    WebDriverWait.Until(_ => !EqualityComparer<T>.Default.Equals(getValue(), oldValue));
-}
-
-
+    {
+        WebDriverWait.Until(_ => !EqualityComparer<T>.Default.Equals(getValue(), oldValue));
+    }
 }

@@ -3,13 +3,10 @@ using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Edge;
 using OpenQA.Selenium.Firefox;
 
-
 namespace selenium.Core.WebDriver;
 
 public static class WebDriverFactory
 {
-   
-
     public static IWebDriver CreateWebDriver(BrowserType browserType)
     {
         switch (browserType)
@@ -45,10 +42,6 @@ public static class WebDriverFactory
             }
 
             default: throw new WebDriverException();
-
         }
     }
-
-
-
 }

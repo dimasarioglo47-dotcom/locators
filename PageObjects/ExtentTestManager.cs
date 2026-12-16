@@ -6,28 +6,28 @@ namespace selenium.PageObjects;
 
 public class ExtentTestManager
 {
-    [ThreadStatic]
-    private static ExtentTest mainTest;
- 
-    [ThreadStatic]
-    private static ExtentTest subTest;
+    [ThreadStatic] private static ExtentTest? _mainTest;
+
+    [ThreadStatic] private static ExtentTest? _subTest;
 
     public static ExtentTest CreateMainTest(string testName, string? description = null)
     {
         description ??= string.Empty;
-        mainTest = ExtentService.GetExtent().CreateTest(testName,description);
-        return mainTest;
+        _mainTest = ExtentService.GetExtent().CreateTest(testName, description);
+        return _mainTest;
     }
+
     [MethodImpl(MethodImplOptions.Synchronized)]
-    public static ExtentTest CreateSubTest(string testName, string? description = null)
+    public static ExtentTest? CreateSubTest(string testName, string? description = null)
     {
         description ??= string.Empty;
-        subTest = mainTest.CreateNode(testName, description);
-        return subTest;
+        _subTest = _mainTest?.CreateNode(testName, description);
+        return _subTest;
     }
+
     [MethodImpl(MethodImplOptions.Synchronized)]
-    public static ExtentTest GetTest()
+    public static ExtentTest? GetTest()
     {
-        return subTest;
+        return _subTest;
     }
 }

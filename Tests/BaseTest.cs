@@ -11,14 +11,17 @@ namespace selenium.Tests;
 
 public abstract class BaseTest
 {
-    private WebDriverWrapper WebDriverWrapper {get;set;} = null!;
     protected IndexPage IndexPage = null!;
+    private WebDriverWrapper WebDriverWrapper { get; set; } = null!;
 
-    protected static IEnumerable<TestCaseData> JobSearchData() =>
-        TestData.Load().JobSearch.Select(x => new TestCaseData(x.ProgramLanguage, x.Country));
+    protected static IEnumerable<TestCaseData> JobSearchData()
+    {
+        return TestData.Load().JobSearch.Select(x => new TestCaseData(x.ProgramLanguage, x.Country));
+    }
+
     protected static IEnumerable<TestCaseData> FileName()
     {
-        yield return  new TestCaseData(TestData.Load().FileName);
+        yield return new TestCaseData(TestData.Load().FileName);
     }
 
     protected static IEnumerable<TestCaseData> SliderCount()
@@ -29,9 +32,10 @@ public abstract class BaseTest
     [OneTimeSetUp]
     public void OneSetUp()
     {
-        if(Directory.Exists(Config.DowloadDir)) Directory.Delete(Config.DowloadDir,true);
+        if (Directory.Exists(Config.DowloadDir)) Directory.Delete(Config.DowloadDir, true);
         ExtentTestManager.CreateMainTest(GetType().Name);
     }
+
     [SetUp]
     public void SetUp()
     {
@@ -42,6 +46,7 @@ public abstract class BaseTest
         IndexPage = new IndexPage(WebDriverWrapper);
         Directory.CreateDirectory(Config.DowloadDir);
     }
+
     [OneTimeTearDown]
     public void OneTimeTearDown()
     {
@@ -54,6 +59,7 @@ public abstract class BaseTest
             throw new Exception("Exception during teardown: " + ex.Message);
         }
     }
+
     [TearDown]
     public void TearDown()
     {
@@ -65,11 +71,11 @@ public abstract class BaseTest
             switch (status)
             {
                 case TestStatus.Failed:
-                    ReportLog.Fail("Test FAILED",media);
+                    ReportLog.Fail("Test FAILED", media);
                     break;
                 case TestStatus.Passed:
-                   
-                    ReportLog.Pass("Test PASSED",media);
+
+                    ReportLog.Pass("Test PASSED", media);
                     break;
                 case TestStatus.Skipped:
                     ReportLog.Skip("Test SKIPPED");
@@ -77,14 +83,11 @@ public abstract class BaseTest
                 default:
                     ReportLog.Info($"Test was finished with {status}");
                     break;
-                
             }
-           
         }
         finally
         {
             WebDriverWrapper.Close();
         }
-        
     }
 }

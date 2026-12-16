@@ -5,30 +5,27 @@ namespace selenium.PageObjects;
 
 public sealed class JobsPage : BasePage
 {
-
-
+    private readonly By _applyButton = By.CssSelector("button[type='submit']");
+    private readonly By _countryInput = By.CssSelector("input[aria-label='Choose your country']");
+    private readonly By _languageInput = By.CssSelector("[data-testid='search-input']");
+    private readonly By _lastJobCard = By.XPath("(//a[@data-testid='job-card-link'])[last()]");
+    private readonly By _remoteCheckbox = By.XPath("//label[contains(.,'Remote')]");
 
 
     //locators 
     private readonly By _showTheList = By.CssSelector("[data-testid='country-dropdown'] .dropdown__control");
-    private readonly By _countryInput = By.CssSelector("input[aria-label='Choose your country']");
-    private readonly By _remoteCheckbox = By.XPath("//label[contains(.,'Remote')]");
-    private readonly By _languageInput = By.CssSelector("[data-testid='search-input']");
     private readonly By _submitSearchButton = By.Name("submit_search_box_button");
-    private readonly By _lastJobCard = By.XPath("(//a[@data-testid='job-card-link'])[last()]");
-    private readonly By _applyButton = By.CssSelector("button[type='submit']");
-   
+
 
     public JobsPage(WebDriverWrapper webDriverWrapper) : base(webDriverWrapper)
     {
+    }
 
-        }
-    
 
     public JobsPage SelectCountry(string country)
     {
-       WebDriverWrapper.Click(_showTheList);
-         WebDriverWrapper.EnterTextAndSubmit(_countryInput,country);
+        WebDriverWrapper.Click(_showTheList);
+        WebDriverWrapper.EnterTextAndSubmit(_countryInput, country);
         return this;
     }
 
@@ -40,8 +37,8 @@ public sealed class JobsPage : BasePage
 
     public JobsPage InputProgramLanguage(string programLanguage)
     {
-         WebDriverWrapper.EnterTextAndSubmit(_languageInput,programLanguage);
-          return this;
+        WebDriverWrapper.EnterTextAndSubmit(_languageInput, programLanguage);
+        return this;
     }
 
     public JobsPage ClickSubmit()
@@ -58,8 +55,8 @@ public sealed class JobsPage : BasePage
 
     public ApplicationPage ClickApply()
     {
-      WebDriverWrapper.Click(_applyButton);
-      
+        WebDriverWrapper.Click(_applyButton);
+
         return new ApplicationPage(WebDriverWrapper);
     }
 }

@@ -6,23 +6,21 @@ namespace selenium.Utilities;
 public class ExtentService
 {
     public static ExtentReports? Extent;
-    
+
 
     public static ExtentReports GetExtent()
     {
-        if (Extent is null) 
+        if (Extent is null)
         {
-            Extent = new ExtentReports(); 
-            string reportDir = Path.Combine(AppContext.BaseDirectory, "Reports"); 
-            if (!Directory.Exists(reportDir))Directory.CreateDirectory(reportDir); 
-            string path = Path.Combine(reportDir, "Report.html"); 
-            var reporter = new ExtentSparkReporter(path); 
-            reporter.Config.ReportName = "Test Automation Report"; 
+            Extent = new ExtentReports();
+            var reportDir = Path.Combine(AppContext.BaseDirectory, "Reports");
+            if (!Directory.Exists(reportDir)) Directory.CreateDirectory(reportDir);
+            var path = Path.Combine(reportDir, "Report.html");
+            var reporter = new ExtentSparkReporter(path);
+            reporter.Config.ReportName = "Test Automation Report";
             Extent.AttachReporter(reporter);
-
         }
+
         return Extent;
     }
-
-
 }

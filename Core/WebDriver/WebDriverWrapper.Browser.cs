@@ -6,24 +6,24 @@ namespace selenium.Core.WebDriver;
 public partial class WebDriverWrapper
 {
     private readonly IWebDriver _driver;
-    public WebDriverWait WebDriverWait { get;  }
-    
-    public   WebDriverWrapper(BrowserType browserType)
+
+    public WebDriverWrapper(BrowserType browserType)
     {
         _driver = WebDriverFactory.CreateWebDriver(browserType);
-        WebDriverWait = new WebDriverWait(_driver,TimeSpan.FromSeconds(Config.WaitSeconds));
+        WebDriverWait = new WebDriverWait(_driver, TimeSpan.FromSeconds(Config.WaitSeconds));
         WebDriverWait.IgnoreExceptionTypes(
             typeof(ElementNotInteractableException),
             typeof(StaleElementReferenceException));
     }
 
- 
+    public WebDriverWait WebDriverWait { get; }
 
-    public void StartBrowser() =>_driver.Manage().Window.Maximize();
 
-        
-    
-  
+    public void StartBrowser()
+    {
+        _driver.Manage().Window.Maximize();
+    }
+
 
     public void Close()
     {
@@ -36,7 +36,11 @@ public partial class WebDriverWrapper
         _driver.Navigate().GoToUrl(url);
     }
 
-    public string GetTitle()=>_driver.Title;
+    public string GetTitle()
+    {
+        return _driver.Title;
+    }
+
     public string GetUrl()
     {
         return new Uri(_driver.Url).AbsolutePath;
@@ -47,13 +51,9 @@ public partial class WebDriverWrapper
         var dir = Path.Combine(Directory.GetCurrentDirectory(), "Reports", "screenshoot");
         Directory.CreateDirectory(dir);
         var name = $"sreenshoot_{Guid.NewGuid().ToString()}.png";
-        var fullpath = Path.GetFullPath(Path.Combine(dir,name));
-        if (_driver is ITakesScreenshot takesScreenshot)
-        { 
-            takesScreenshot.GetScreenshot().SaveAsFile(fullpath);
-        }
+        var fullpath = Path.GetFullPath(Path.Combine(dir, name));
+        if (_driver is ITakesScreenshot takesScreenshot) takesScreenshot.GetScreenshot().SaveAsFile(fullpath);
 
         return $"screenshoot/{name}";
     }
-    
 }

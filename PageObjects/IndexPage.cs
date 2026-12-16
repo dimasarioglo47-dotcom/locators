@@ -9,19 +9,18 @@ public sealed class IndexPage : BasePage
     //locators
     private static readonly By LinkTextCareers = By.LinkText("Careers");
     private static readonly By Footer = By.TagName("footer");
-    private static readonly By LinkTextCodeOfEthicalConduct = By.XPath("//a[contains(.,'Code of Ethical Conduct (PDF)')]");
+
+    private static readonly By LinkTextCodeOfEthicalConduct =
+        By.XPath("//a[contains(.,'Code of Ethical Conduct (PDF)')]");
+
     private static readonly By LinkTextInsights = By.LinkText("Insights");
     //const 
-    
-
 
 
     public IndexPage(WebDriverWrapper webDriverWrapper) : base(webDriverWrapper)
     {
-       
     }
 
-   
 
     public CareersPage NavigateToCareers()
     {
@@ -30,10 +29,10 @@ public sealed class IndexPage : BasePage
     }
 
     public IndexPage MoveToFooter()
-    { 
+    {
         WebDriverWrapper.ScrollToElement(Footer);
         Logger.Info("Move to Footer");
-       return this;
+        return this;
     }
 
     public IndexPage ClickToLinkTextCodeOfEthicalConduct()
@@ -45,7 +44,6 @@ public sealed class IndexPage : BasePage
 
     public bool IsFileDownloaded(string fileName)
     {
-        
         try
         {
             WebDriverWrapper.WaitDownload(fileName);
@@ -56,9 +54,8 @@ public sealed class IndexPage : BasePage
         {
             return false;
         }
-      
     }
-   
+
 
     public InsightsPage SelectInsights()
     {

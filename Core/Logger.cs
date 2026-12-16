@@ -1,7 +1,5 @@
 using NLog;
 
-
-
 namespace selenium.Core;
 
 public class Logger
@@ -17,6 +15,4 @@ public class Logger
     {
         _logger.Info(massage);
     }
-
-
 }

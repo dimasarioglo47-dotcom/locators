@@ -3,41 +3,42 @@ using selenium.Core.WebDriver;
 
 namespace selenium.PageObjects;
 
-public sealed class InsightsPage:BasePage
+public sealed class InsightsPage : BasePage
 {
-   
-    
     //locators
     private static readonly By Slide = By.ClassName("owl-stage-outer");
-    private static readonly By SlideText = By.XPath("//div[contains(@class,'owl-item') and contains(@class,'active')]//span");
+
+    private static readonly By SlideText =
+        By.XPath("//div[contains(@class,'owl-item') and contains(@class,'active')]//span");
+
     private static readonly By ReadMoreText = By.CssSelector("div.owl-item.active a");
     private static readonly By H1PageTitle = By.XPath("//h1//span/span");
-    private IWebElement ActiveSlide => WebDriverWrapper.WaitForElementToBePresent(SlideText);
 
     public InsightsPage(WebDriverWrapper webDriverWrapper) : base(webDriverWrapper)
     {
     }
-    
+
+    private IWebElement ActiveSlide => WebDriverWrapper.WaitForElementToBePresent(SlideText);
+
     public InsightsPage SwipeCarousel(int swipesCount = 5)
     {
-        
-        for(int j =0;j<swipesCount;j++)
+        for (var j = 0; j < swipesCount; j++)
         {
             var before = ActiveSlide.Text;
-            WebDriverWrapper.LeftSwipeOnce(Slide,5);
-            WebDriverWrapper.WaitForValueToChange(()=>ActiveSlide.Text,before);
+            WebDriverWrapper.LeftSwipeOnce(Slide, 5);
+            WebDriverWrapper.WaitForValueToChange(() => ActiveSlide.Text, before);
         }
 
         return this;
-        }
+    }
 
-    public InsightsPage SaveSlideData(out string saveLinkValue,out string saveSlideText)
+    public InsightsPage SaveSlideData(out string saveLinkValue, out string saveSlideText)
     {
-       saveLinkValue = WebDriverWrapper.WaitForElementToBePresent(ReadMoreText).GetDomAttribute("href") ?? throw new InvalidOperationException();
-       saveSlideText = WebDriverWrapper.WaitForElementToBePresent(SlideText).Text;
+        saveLinkValue = WebDriverWrapper.WaitForElementToBePresent(ReadMoreText).GetDomAttribute("href") ??
+                        throw new InvalidOperationException();
+        saveSlideText = WebDriverWrapper.WaitForElementToBePresent(SlideText).Text;
 
         return this;
-
     }
 
     public InsightsPage ClickOnTheReadMore()
@@ -52,33 +53,31 @@ public sealed class InsightsPage:BasePage
         try
         {
             var url = new Uri(expected);
-            var result = WebDriverWrapper.GetUrl().Equals(url.AbsolutePath,StringComparison.OrdinalIgnoreCase);
+            var result = WebDriverWrapper.GetUrl().Equals(url.AbsolutePath, StringComparison.OrdinalIgnoreCase);
             return result;
-
         }
-        catch(WebDriverTimeoutException)
+        catch (WebDriverTimeoutException)
         {
             return false;
         }
     }
+
     public bool IsTheTitle(string saveSlideText)
     {
         try
         {
-            string titleText = GetTitleH1();
-            return titleText.Contains(saveSlideText,StringComparison.OrdinalIgnoreCase);
-
+            var titleText = GetTitleH1();
+            return titleText.Contains(saveSlideText, StringComparison.OrdinalIgnoreCase);
         }
-        catch(WebDriverTimeoutException)
+        catch (WebDriverTimeoutException)
         {
             return false;
         }
     }
 
-   
-    private string GetTitleH1()=> WebDriverWrapper.WaitForElementToBePresent(H1PageTitle).Text;
-    
 
-
-
+    private string GetTitleH1()
+    {
+        return WebDriverWrapper.WaitForElementToBePresent(H1PageTitle).Text;
+    }
 }
